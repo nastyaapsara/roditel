@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Тест для пары</title>
+<meta name="description" content="Насколько вы совпадаете как родители. Тест для двоих на одном телефоне.">
+<meta name="theme-color" content="#FBF5EF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Насколько вы совпадаете как родители">
+<meta property="og:description" content="Тест для пары от Анастасии Стоколос. 6-7 минут, вдвоем на одном телефоне.">
+<meta property="og:image" content="https://nastyaapsara.github.io/roditel/og.png">
+<meta property="og:url" content="https://nastyaapsara.github.io/roditel/">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #FBF5EF;
+  --surface: #FFFFFF;
+  --surface2: #F6ECE3;
+  --line: #EFE1D6;
+  --text: #3B2F2B;
+  --muted: #86766E;
+  --faint: #B5A49B;
+  --accent: #E07A5F;
+  --accent-dark: #C9644A;
+  --accent-soft: #FBE4DA;
+  --p1: #E07A5F;
+  --p2: #4F8A80;
+  --st-match: #5E9B7C;
+  --st-views: #CF6359;
+  --st-one: #C98A2E;
+  --st-uneasy: #6A8DB8;
+  --shadow: 0 10px 30px rgba(140, 90, 60, 0.10);
+  --shadow-sm: 0 4px 14px rgba(140, 90, 60, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--bg); }
+body {
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; animation: fade .35s ease; }
+.center { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; padding-bottom: 40px; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.illu { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto 8px; }
+.illu.small { max-width: 220px; margin-bottom: 4px; }
+.illu.icon { max-width: 150px; margin-bottom: 18px; }
+
+.tag { display: inline-block; align-self: flex-start; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-dark); font-weight: 800; background: var(--accent-soft); border-radius: 20px; padding: 5px 12px; margin-bottom: 16px; }
+h1, h2 { font-family: 'Lora', serif; font-weight: 600; line-height: 1.2; color: var(--text); }
+h1 { font-size: clamp(30px, 8.6vw, 40px); margin-bottom: 16px; letter-spacing: -0.3px; }
+h1 em, h2 em { color: var(--accent); font-style: italic; font-weight: 500; }
+h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
+.lead { font-size: 17px; margin-bottom: 18px; }
+.muted { color: var(--muted); font-size: 15px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px; }
+.meta span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text); background: var(--surface); border-radius: 20px; padding: 7px 13px; box-shadow: var(--shadow-sm); }
+.meta svg { width: 15px; height: 15px; stroke: var(--accent); }
+.note { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border-radius: 18px; padding: 15px 16px; font-size: 15px; color: var(--muted); margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+.note svg { flex-shrink: 0; width: 22px; height: 22px; stroke: var(--p2); margin-top: 2px; }
+.note b { color: var(--text); font-weight: 700; }
+.sign { font-family: 'Lora', serif; font-style: italic; color: var(--accent-dark); margin-bottom: 24px; }
+
+.btn { display: block; width: 100%; border: none; border-radius: 18px; padding: 18px 24px; font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 24px rgba(224, 122, 95, 0.35); }
+.btn-primary:active { background: var(--accent-dark); }
+.btn-ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--line); margin-top: 12px; }
+
+.choice { position: relative; display: block; width: 100%; text-align: left; background: var(--surface); color: var(--text); border: 2px solid transparent; border-radius: 18px; padding: 16px 18px 16px 54px; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color .15s, background .15s, transform .1s; }
+.choice::before { content: ''; position: absolute; left: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); transition: all .15s; }
+.choice:active { transform: scale(0.99); }
+.choice.selected { border-color: var(--accent); background: #FFF5F0; }
+.choice.selected::before { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 4px #fff; }
+.choice.big { padding-top: 18px; padding-bottom: 18px; font-size: 17px; }
+
+.field { margin-bottom: 16px; }
+.field label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
+.field label i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.field input { width: 100%; background: var(--surface); color: var(--text); border: 2px solid transparent; border-radius: 16px; padding: 16px 18px; font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 600; outline: none; box-shadow: var(--shadow-sm); }
+.field input:focus { border-color: var(--accent); }
+.field input::placeholder { color: var(--faint); font-weight: 500; }
+.err { color: var(--st-views); font-size: 14px; min-height: 20px; margin-bottom: 8px; }
+
+/* ВОПРОСЫ */
+.q-top { position: sticky; top: 0; background: rgba(251, 245, 239, 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 14px 0 12px; z-index: 5; }
+.q-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.who { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 6px 14px 6px 8px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.who i { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-style: normal; font-size: 12px; font-weight: 800; }
+.who.proxy { background: #EEF5F3; }
+.q-count { font-size: 14px; font-weight: 700; color: var(--muted); }
+.bar { display: flex; gap: 4px; }
+.bar span { flex: 1; height: 5px; border-radius: 3px; background: var(--line); transition: background .3s; }
+.bar span.on { background: var(--accent); }
+.q-body { padding: 22px 0 24px; }
+.q-theme { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.q-theme b { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-dark); font-weight: 800; }
+.q-theme small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.ico { flex-shrink: 0; width: 46px; height: 46px; border-radius: 15px; background: var(--accent-soft); display: inline-flex; align-items: center; justify-content: center; }
+.ico svg { width: 24px; height: 24px; fill: none; stroke: var(--accent-dark); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico.sm { width: 36px; height: 36px; border-radius: 12px; }
+.ico.sm svg { width: 19px; height: 19px; }
+.q-text { font-family: 'Lora', serif; font-weight: 600; font-size: clamp(22px, 6.2vw, 26px); line-height: 1.3; margin-bottom: 22px; }
+.back { background: none; border: none; color: var(--muted); font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; padding: 10px 0; cursor: pointer; }
+.fade { animation: fade .3s ease; }
+
+/* РЕЗУЛЬТАТ */
+.res-head { padding: 28px 0 6px; text-align: center; }
+.res-names { display: inline-flex; gap: 14px; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.res-names span { display: inline-flex; align-items: center; gap: 6px; }
+.res-names i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.score { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px auto 4px; background: var(--surface); border-radius: 22px; padding: 12px 18px; box-shadow: var(--shadow-sm); max-width: 320px; text-align: left; }
+.score svg { width: 70px; height: 64px; flex-shrink: 0; }
+.score b { display: block; font-family: 'Lora', serif; font-size: 20px; line-height: 1.2; }
+.score span { font-size: 14px; color: var(--muted); }
+.verdict { font-size: 16px; margin: 18px 0 8px; }
+.verdict p { margin-bottom: 12px; }
+.proxy-note { display: flex; gap: 12px; background: #EEF5F3; border-radius: 18px; padding: 14px 16px; font-size: 15px; margin: 16px 0 0; text-align: left; }
+.proxy-note svg { flex-shrink: 0; width: 22px; height: 22px; stroke: var(--p2); }
+
+.chart-box { background: var(--surface); border-radius: 24px; padding: 18px 8px 16px; margin: 22px 0; box-shadow: var(--shadow); }
+.chart-title { text-align: center; font-family: 'Lora', serif; font-size: 19px; font-weight: 600; margin-bottom: 2px; }
+.chart-box svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; justify-content: center; gap: 20px; font-size: 15px; font-weight: 700; margin-top: 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.chart-cap { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; padding: 0 16px; }
+
+.sec-title { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; line-height: 1.25; margin: 34px 0 14px; }
+.card { background: var(--surface); border-radius: 22px; padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
+.card.main { box-shadow: var(--shadow); border: 2px solid var(--accent-soft); }
+.card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.card-name { font-family: 'Lora', serif; font-weight: 600; font-size: 20px; line-height: 1.25; }
+.chip { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 20px; padding: 3px 10px; margin-top: 3px; }
+.ans { display: flex; gap: 10px; font-size: 14px; margin-bottom: 10px; background: var(--bg); border-radius: 14px; padding: 10px 12px; }
+.ans i { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; }
+.ans .n { font-weight: 800; }
+.ans .f { color: var(--muted); }
+.card-text { font-size: 16px; margin-top: 12px; }
+.flag { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--st-uneasy); margin-top: 6px; }
+.flag i { width: 7px; height: 7px; border-radius: 50%; background: var(--st-uneasy); display: inline-block; }
+
+.talk { background: var(--surface); border-radius: 22px; padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
+.talk-name { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+.talk-name em { font-style: normal; color: var(--st-match); font-weight: 700; }
+.talk q { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 18px; line-height: 1.4; padding: 12px 14px; background: var(--bg); border-radius: 14px; margin-bottom: 8px; quotes: '«' '»'; }
+
+.cta { position: relative; overflow: hidden; background: linear-gradient(150deg, #FCE3D8 0%, #F8D2C2 100%); border-radius: 24px; padding: 24px 20px; margin: 4px 0 12px; box-shadow: var(--shadow); }
+.cta::after { content: ''; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,0.35); }
+.cta > * { position: relative; z-index: 1; }
+.cta-label { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-dark); font-weight: 800; margin-bottom: 12px; }
+.cta-label svg { width: 16px; height: 16px; fill: var(--accent-dark); }
+.cta-lead { font-size: 15px; color: #7A5A4E; margin-bottom: 8px; font-weight: 600; }
+.cta-title { font-family: 'Lora', serif; font-weight: 600; font-size: 23px; line-height: 1.3; margin-bottom: 10px; }
+.cta-text { font-size: 16px; margin-bottom: 20px; }
+.foot { padding: 20px 0 60px; }
+</style>
+</head>
+<body>
+
+<!-- 1. ВСТУПЛЕНИЕ -->
+<section id="s-intro" class="screen active">
+  <div class="wrap center">
+    <div data-illu="family" class="illu-slot"></div>
+    <div class="tag">Тест для пары</div>
+    <h1>Насколько вы совпадаете <em>как родители</em></h1>
+    <p class="lead">Шесть тем, из-за которых пары чаще всего отдаляются после рождения ребенка. Вы отвечаете по очереди на одном телефоне и не видите ответы друг друга. В конце - общая картина: где вы смотрите в одну сторону и о чем стоит поговорить.</p>
+    <div class="meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6-7 минут</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15.5 14.2c2.9-.5 5.5 1.6 5.5 4.8"/></svg>Для двоих</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Общий результат</span>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><div><b>Лучше проходить вдвоем.</b> Если партнера сейчас нет рядом, можно ответить за него так, как вам кажется. Но вдвоем честнее и интереснее.</div></div>
+    <p class="muted" style="margin-bottom:10px">Правильных ответов здесь нет.</p>
+    <p class="sign">Анастасия Стоколос</p>
+    <button class="btn btn-primary" onclick="go('s-stage')">Начать</button>
+  </div>
+</section>
+
+<!-- 2. РАЗВИЛКА -->
+<section id="s-stage" class="screen">
+  <div class="wrap center">
+    <div data-illu="heart" class="illu-slot"></div>
+    <h2>Где вы сейчас?</h2>
+    <p class="muted" style="margin-bottom:20px">От этого немного поменяются вопросы.</p>
+    <button class="choice big" onclick="setStage('plan')">Планируем ребенка</button>
+    <button class="choice big" onclick="setStage('wait')">Ждем малыша</button>
+    <button class="choice big" onclick="setStage('have')">Уже есть дети</button>
+    <button class="back" onclick="go('s-intro')">← Назад</button>
+  </div>
+</section>
+
+<!-- 3. РЕЖИМ -->
+<section id="s-mode" class="screen">
+  <div class="wrap center">
+    <div data-illu="phone" class="illu-slot"></div>
+    <h2>Как будете проходить?</h2>
+    <p class="muted" style="margin-bottom:20px">Ответы одного не видны другому, пока вы оба не закончите.</p>
+    <button class="choice big" onclick="setMode('together')">Вдвоем, на одном телефоне</button>
+    <button class="choice big" onclick="setMode('alone')">Партнера нет рядом, отвечу за двоих</button>
+    <button class="back" onclick="go('s-stage')">← Назад</button>
+  </div>
+</section>
+
+<!-- 4. ИМЕНА -->
+<section id="s-names" class="screen">
+  <div class="wrap center">
+    <div data-illu="family" class="illu-slot small"></div>
+    <h2>Как вас зовут?</h2>
+    <p class="muted" style="margin-bottom:18px">Имена будут на общей диаграмме.</p>
+    <div class="field"><label for="name1"><i style="background:var(--p1)"></i>Твое имя</label><input id="name1" maxlength="20" autocomplete="off" placeholder="Например, Аня"></div>
+    <div class="field"><label for="name2"><i style="background:var(--p2)"></i>Имя партнера</label><input id="name2" maxlength="20" autocomplete="off" placeholder="Например, Дима"></div>
+    <div class="err" id="names-err"></div>
+    <button class="btn btn-primary" onclick="saveNames()">Дальше</button>
+    <button class="back" onclick="go('s-mode')">← Назад</button>
+  </div>
+</section>
+
+<!-- 5. ПЕРЕД КРУГОМ -->
+<section id="s-round" class="screen">
+  <div class="wrap center" id="round-box"></div>
+</section>
+
+<!-- 6. ВОПРОС -->
+<section id="s-q" class="screen">
+  <div class="wrap">
+    <div class="q-top">
+      <div class="q-row"><div class="who" id="q-who"></div><span class="q-count" id="q-count"></span></div>
+      <div class="bar" id="q-bar"></div>
+    </div>
+    <div class="q-body fade" id="q-body"></div>
+    <button class="back" id="q-back" onclick="prevQ()">← Назад</button>
+  </div>
+</section>
+
+<!-- 7. РЕЗУЛЬТАТ -->
+<section id="s-result" class="screen">
+  <div class="wrap" id="result-box"></div>
+</section>
+
+<script>
+// ===== НАСТРОЙКИ =====
+// Пост в канале «Что делать, если у вас разные взгляды на родительство». Пока заглушка.
+const POST_URL = 'https://t.me/nastya_apsara';
+// Тема «Время на себя» ведет на игру (пост об игре / лист ожидания). Пока заглушка.
+const GAME_URL = 'https://t.me/nastya_apsara';
+// Ссылка Apps Script для статистики (вида https://script.google.com/macros/s/.../exec). Вставим на шаге запуска.
+const STATS_WEBHOOK = '';
+
+// ===== ТЕМЫ И ВОПРОСЫ =====
+// Варианты в o1 и o2 идут по шкале 1-4. Тексты могут быть строкой или {plan, have}.
+const THEMES = [
+  {
+    id: 'byt', name: 'Быт',
+    q1: { plan: 'Как ты видишь дела с ребенком и домом в первый год?', have: 'Как у вас сейчас устроены дела с детьми и домом?' },
+    o1: ['Почти все на маме', 'Больше на маме, папа помогает, когда попросят', 'У папы есть свои дела с ребенком, он делает их сам', 'Делим примерно поровну'],
+    q2: { plan: 'Насколько тебе спокойно за то, как вы поделите быт?', have: 'Как тебе с тем, как это устроено?' },
+    o2: { plan: ['Тревожно', 'Есть сомнения', 'Скорее спокойно', 'Спокойно'], have: ['Тяжело', 'Бывает непросто', 'В целом хорошо', 'Мне хорошо'] },
+    t: {
+      match: 'Вы похоже видите, кто и что делает дома и с ребенком, и обоим так спокойно. Многие пары об этом даже не говорят, пока не становится тяжело. Дела меняются, когда ребенок растет, так что иногда стоит сверяться, все ли еще так.',
+      views: {
+        plan: 'Здесь вы по-разному видите, кто и за что отвечает. Сейчас это кажется мелочью, но в первый же месяц после родов быт становится главным, и ожидания сталкиваются. Может помочь простое: выписать все, что появится в доме вместе с ребенком, и посмотреть на список вместе.',
+        have: 'Здесь вы по-разному видите, кто и за что отвечает. Обычно в такой паре один уверен, что дела поделены, а второй чувствует, что все на нем. Может помочь простое: выписать все, что происходит дома за неделю, и посмотреть на список вместе.'
+      },
+      one: {
+        plan: 'Вы похоже видите, как поделите быт, но одному из вас за это спокойно, а другого это тревожит. Тому, кому спокойно, кажется, что и второму нормально. Здесь стоит спросить друг друга: «Что тебя в этом беспокоит?»',
+        have: 'Вы похоже описываете, как все устроено, но одному из вас так хорошо, а другому тяжело. Это самая незаметная зона: тому, кому нормально, кажется, что и второму нормально. Здесь стоит спросить друг друга: «Как тебе с тем, как у нас все устроено?»'
+      },
+      uneasy: {
+        plan: 'Вы видите быт похоже, но спокойствия пока нет. Иногда помогает заранее подумать, что можно отдать: помощнице, бабушке, доставке. Мне стало легче, когда я перестала делать все сама и перестала за это себя винить.',
+        have: 'Вы видите быт похоже, но спокойствия здесь пока нет. Похоже, дел больше, чем сил. Иногда помогает вопрос: что из этого можно отдать? Мне стало легче, когда я перестала делать все сама и перестала за это себя винить.'
+      }
+    },
+    talk: ['Что из домашних дел ты делаешь, а я этого даже не замечаю?', 'Какое одно дело тебе хочется отдать насовсем?']
+  },
+  {
+    id: 'vdvoem', name: 'Мы вдвоем',
+    q1: 'Сколько времени только вдвоем нужно вашей паре, когда в доме маленький ребенок?',
+    o1: ['Сейчас главное - ребенок, мы подождем', 'Найдется само, когда получится', 'Выбираться вдвоем раз в месяц', 'Каждую неделю что-то только для нас'],
+    q2: { plan: 'Насколько тебе спокойно за вашу близость после рождения ребенка?', have: 'Как тебе сейчас в вашей близости: в разговорах, нежности, времени вдвоем?' },
+    o2: { plan: ['Тревожно', 'Есть сомнения', 'Скорее спокойно', 'Спокойно, мы справимся'], have: ['Мне очень не хватает нас', 'Бывает одиноко', 'В целом хорошо', 'Нам хорошо вдвоем'] },
+    t: {
+      match: 'Вы одинаково дорожите временем вдвоем, и вам обоим здесь спокойно. После рождения ребенка именно это уходит первым, тихо и без ссор. У нас с мужем есть один вечер только для нас двоих, и я его очень берегу.',
+      views: 'Одному из вас время вдвоем нужно чаще, чем другому. Люди разные, и это нормально. Сложно становится, когда об этом молчат: один ждет и обижается, второй не понимает, что не так. Мне помогло говорить о чувствах без претензий: «Мне очень не хватает нас».',
+      one: 'Одному из вас здесь спокойно, а другому не хватает близости или тревожно за нее. Скорее всего, второй об этом не догадывается. Я знаю, как страшно бывает сказать это вслух. Но молчание отдаляет сильнее, чем честный разговор.',
+      uneasy: {
+        plan: 'Вы оба хотите сохранить близость, но вам за нее неспокойно. Так бывает почти у всех пар перед рождением ребенка. Мне помогает простое правило: один вечер в неделю только для нас двоих.',
+        have: 'Вы оба хотите быть ближе, но пока не получается. Так бывает почти у всех пар с маленькими детьми. Иногда начать можно с одного вечера только для вас двоих.'
+      }
+    },
+    talk: ['Чего тебе сейчас не хватает от меня больше всего?', 'Какой наш вечер вдвоем тебе вспоминается чаще всего?']
+  },
+  {
+    id: 'vospitanie', name: 'Воспитание',
+    q1: { plan: 'Если вы по-разному видите, что ребенку можно, а что нельзя, как вы будете решать?', have: 'Когда вы по-разному видите, что детям можно, а что нельзя, как это обычно решается?' },
+    o1: ['Каждый решает сам, когда он с ребенком', 'Последнее слово за одним из нас', 'Договариваемся каждый раз заново', 'У нас общие правила, спорное обсуждаем без ребенка'],
+    q2: { plan: 'Насколько, по-твоему, вы совпадаете во взглядах на воспитание?', have: 'Как тебе в том, как вы вдвоем воспитываете детей?' },
+    o2: { plan: ['Совсем по-разному', 'Во многом по-разному', 'В главном совпадаем', 'Совпадаем'], have: ['Часто спорим, мне тяжело', 'Бывают споры без договоренности', 'Спорим, но договариваемся', 'Мы в этом заодно'] },
+    t: {
+      match: 'Вы похоже решаете спорное в воспитании, и вам с этим спокойно. Ребенку это дает очень много: когда родители заодно, ему понятно и спокойно.',
+      views: 'Здесь вы по-разному видите, кто и как решает, что ребенку можно. Ребенку от этого сложнее всего: он видит, что один родитель разрешает, а другой нет, и учится лавировать между вами. Мне близко, когда правила общие, их можно менять по мере того, как ребенок растет, а спорное родители обсуждают без него.',
+      one: {
+        plan: 'Одному из вас кажется, что во взглядах на воспитание вы совпадаете, а другой в этом сомневается. Лучше узнать, в чем именно, пока ребенок не родился.',
+        have: 'Похоже, одного из вас то, как вы воспитываете вдвоем, устраивает, а другому тяжело. Часто это значит, что кто-то уступает и молчит. А уступать раз за разом очень выматывает.'
+      },
+      uneasy: {
+        plan: 'Вы похоже отвечаете про правила, но сами сомневаетесь, что совпадаете во взглядах на воспитание. Это можно проверить заранее: взять пару обычных ситуаций, например сладкое, мультики, сон, и обсудить, как поступите.',
+        have: 'Вы видите воспитание похоже, но споры случаются и не всегда заканчиваются договоренностью. Можно начать с малого: выбрать одно правило, о котором вы спорите чаще всего, и договориться о нем вдвоем.'
+      }
+    },
+    talk: { plan: ['Какое правило для ребенка для тебя самое важное и почему?', 'Что из своего детства ты точно не хочешь повторять с нашим ребенком?'], have: ['Какое правило для ребенка для тебя самое важное и почему?', 'В каком споре про детей тебе не хватает моей поддержки?'] }
+  },
+  {
+    id: 'vremya', name: 'Время на себя', game: true,
+    q1: 'Сколько времени на себя нужно каждому из родителей маленького ребенка?',
+    o1: ['Пока ребенок маленький, можно потерпеть', 'Сколько останется после всех дел', 'Пара часов в неделю у каждого', 'Немного каждый день у каждого'],
+    q2: { plan: 'Как думаешь, после рождения ребенка у тебя останется время на себя?', have: 'Есть ли у тебя сейчас время на себя без чувства вины?' },
+    o2: { plan: ['Вряд ли', 'Будет непросто', 'Скорее да', 'Да, мы это устроим'], have: ['Почти нет', 'Редко, и с чувством вины', 'Иногда бывает', 'Да, регулярно'] },
+    t: {
+      match: {
+        plan: 'Вы оба считаете, что у каждого должно быть время на себя, и верите, что получится его сохранить. С маленьким ребенком это непросто, я к этому пришла не сразу. Хорошо, что вы думаете об этом заранее.',
+        have: 'Вы оба считаете, что у каждого должно быть время на себя, и вам это удается. У родителей маленьких детей это большая редкость. Я к этому пришла не сразу.'
+      },
+      views: 'Здесь вы по-разному видите, сколько времени на себя нужно, когда в доме маленький ребенок. Один готов потерпеть, другой без этого быстро выгорает. Если не договориться, второй начинает отдыхать с чувством вины или не отдыхает совсем. Я долго жила так, будто времени на себя просто не существует.',
+      one: {
+        plan: 'Одному из вас кажется, что время на себя останется, а другой в этом сомневается. Часто сомневается тот, на ком будет больше дел с ребенком. Об этом лучше договориться заранее.',
+        have: 'Одному из вас время на себя находится, а другому нет. Часто тот, у кого оно есть, просто не видит, что второй живет без пауз. Я знаю это состояние: дела, дети, работа, и себя уже не слышишь.'
+      },
+      uneasy: {
+        plan: 'Вы оба сомневаетесь, что после рождения ребенка останется время на себя. Мне помогло начать с маленького: с простого списка того, что вообще приносит мне удовольствие. Первым там было «любоваться закатом».',
+        have: 'Времени на себя сейчас мало у вас обоих, хотя вы оба понимаете, что оно нужно. Мне помогло начать с маленького: с простого списка того, что вообще приносит мне удовольствие. Первым там было «любоваться закатом».'
+      }
+    },
+    talk: ['Свободный час только для тебя: на что ты его потратишь?', 'Чем я могу помочь, чтобы у тебя был этот час?']
+  },
+  {
+    id: 'ssory', name: 'Ссоры',
+    q1: 'Когда тебя что-то задело в отношениях, как тебе естественнее поступить?',
+    o1: ['Промолчать, само пройдет', 'Остыть, а потом спокойно поговорить', 'Обсудить в тот же день', 'Сказать сразу, как есть'],
+    q2: 'Как вы обычно выходите из ссор?',
+    o2: ['Подолгу не разговариваем', 'Миримся, но осадок остается', 'Миримся и обсуждаем, что случилось', 'Быстро находим друг друга'],
+    t: {
+      match: 'Когда что-то задело, вы ведете себя похоже и умеете мириться. Это опора, которая очень пригодится в недосыпе: после рождения ребенка ссор обычно становится больше просто от усталости.',
+      views: 'Когда что-то задело, вы реагируете по-разному: один хочет обсудить сразу, а другому сначала нужны время и тишина. Так один давит, второй закрывается, и оба чувствуют, что их не слышат. У нас есть правило, и оно касается нас обоих: «Стоп. Давай немного остынем и потом спокойно поговорим».',
+      one: 'Вы похоже реагируете на обиды, но выходите из ссор по-разному: одному кажется, что все решено, а у другого остается осадок. Неразобранный осадок копится тихо.',
+      uneasy: 'Вы похоже ведете себя в ссорах, но мириться пока непросто. Мне помогает, когда злюсь, сначала надиктовать все на диктофон или записать в заметки. Так я понимаю, что меня задело и чего я хочу. А потом мы возвращаемся к разговору.'
+    },
+    talk: ['Что тебе помогает остыть после ссоры?', 'Какие мои слова в споре ранят тебя сильнее всего?']
+  },
+  {
+    id: 'dengi', name: 'Работа и деньги',
+    q1: { plan: 'Как ты видишь работу мамы, пока ребенку год-два?', have: 'Как ты видишь работу мамы, пока дети маленькие?' },
+    o1: ['Мама с ребенком, работа подождет', 'Немного, для души, если будут силы', 'Свое дело или работа в спокойном темпе', 'Работает как раньше, с ребенком помогают'],
+    q2: 'Насколько вы договорились о деньгах: кто зарабатывает, как тратите, на что копите?',
+    o2: ['Это больная тема', 'Есть недоговоренности', 'В целом договорились', 'Здесь все спокойно'],
+    t: {
+      match: 'Вы похоже видите, как мама работает, пока дети маленькие, и о деньгах вам говорить спокойно. Это снимает много невысказанных обид.',
+      views: 'Здесь вы по-разному видите работу мамы, пока ребенок маленький. Один ждет, что мама будет дома, другой видит ее в деле. Если об этом не договориться, кто-то будет чувствовать вину, а кто-то обиду. Я сама долго работала на износ и боялась потерять свою независимость. Спокойный темп нашла не сразу.',
+      one: 'Одному из вас в денежных вопросах спокойно, а другому нет. Деньги в паре редко обсуждают вслух, и молчаливое напряжение потом выходит в ссорах совсем о другом.',
+      uneasy: 'Вы похоже видите работу мамы, но с деньгами пока не все договорено. Это можно обсудить спокойно, как обычную задачу семьи: что мы тратим, на что копим, кто за что отвечает.'
+    },
+    talk: ['Какой ты видишь мою работу через год?', 'Что в наших деньгах тебя тревожит, но ты об этом молчишь?']
+  }
+];
+
+const STATUS = {
+  match:  { label: 'Совпадаете', color: 'var(--st-match)', bg: '#E6F2EB' },
+  near:   { label: 'Рядом', color: '#3F7F73', bg: '#E3EFEC' },
+  views:  { label: 'Смотрите по-разному', color: 'var(--st-views)', bg: '#FBE5E2' },
+  one:    { label: 'Одному хорошо, другому нет', color: 'var(--st-one)', bg: '#FAEEDB' },
+};
+
+// ===== ИКОНКИ ТЕМ =====
+const ICONS = {
+  byt: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  vdvoem: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  vospitanie: '<rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="8" rx="1.5"/>',
+  vremya: '<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2.5v3M12 2.5v3"/>',
+  ssory: '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+  dengi: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>'
+};
+const ico = (id, sm) => `<span class="ico${sm ? ' sm' : ''}"><svg viewBox="0 0 24 24">${ICONS[id]}</svg></span>`;
+
+// ===== ИЛЛЮСТРАЦИИ =====
+const HEART_BABY = `
+  <path d="M160 170c-32-22-52-44-50-70 2-20 18-30 32-28 10 1 16 8 18 14 2-6 8-13 18-14 14-2 30 8 32 28 2 26-18 48-50 70z" fill="url(#gHeart)" stroke="#fff" stroke-width="4"/>
+  <path d="M143 133c0-16 8-22 17-22s17 6 17 22c0 12-8 18-17 18s-17-6-17-18z" fill="#FFF6EE"/>
+  <path d="M147 129q13 8 26 0" stroke="#F1D6C4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="160" cy="106" r="13" fill="#F7D3B6"/>
+  <path d="M156 94q4-7 9-2" stroke="#7A4B3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M153 107q2.5 2 5 0M162 107q2.5 2 5 0" stroke="#5A3A2E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <circle cx="154" cy="112" r="2.5" fill="#F09A86" opacity=".5"/><circle cx="166" cy="112" r="2.5" fill="#F09A86" opacity=".5"/>`;
+const GRAD = `<defs><linearGradient id="gHeart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A891"/><stop offset="1" stop-color="#E06A50"/></linearGradient></defs>`;
+const ILLU = {
+  family: `<svg viewBox="0 0 320 230" aria-hidden="true">${GRAD}
+    <ellipse cx="160" cy="140" rx="152" ry="90" fill="#F8E2D5"/>
+    <circle cx="38" cy="62" r="6" fill="#F3C9B8"/><circle cx="292" cy="78" r="4" fill="#CFE2DC"/>
+    <path d="M276 40c-2.2-3-7-1.6-7 2 0 3.4 7 7 7 7s7-3.6 7-7c0-3.6-4.8-5-7-2z" fill="#F2A48F"/>
+    <path d="M52 28c-1.6-2.2-5-1.2-5 1.5 0 2.5 5 5 5 5s5-2.5 5-5c0-2.7-3.4-3.7-5-1.5z" fill="#9CC3B8"/>
+    <path d="M44 156c-8-30-6-74 26-84 26-8 44 10 40 34h-6c-3-12-14-20-28-18-12 6-20 18-20 32 0 14 4 26 10 36z" fill="#7A4B3A"/>
+    <path d="M14 230c0-44 26-70 64-70s62 26 62 70z" fill="#E07A5F"/>
+    <rect x="68" y="134" width="18" height="30" rx="9" fill="#F2C4A4"/>
+    <circle cx="78" cy="112" r="28" fill="#F5CDAE"/>
+    <path d="M50 108c-2-24 14-38 32-38 18 0 30 14 28 30-14-2-28-8-38-18-4 12-12 22-22 26z" fill="#7A4B3A"/>
+    <path d="M84 115q3 3 6 0M97 115q3 3 6 0" stroke="#5A3A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="90" cy="125" r="5" fill="#F09A86" opacity=".45"/>
+    <path d="M91 129q4 3 8 0" stroke="#5A3A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M180 230c0-44 24-70 62-70s64 26 64 70z" fill="#4F8A80"/>
+    <rect x="234" y="132" width="18" height="32" rx="9" fill="#E9B993"/>
+    <circle cx="243" cy="108" r="29" fill="#EDBE98"/>
+    <path d="M214 104c-2-24 12-36 30-36 20 0 32 14 29 34-6-8-16-14-30-14-12 0-22 6-29 16z" fill="#4A3428"/>
+    <path d="M222 112q3 3 6 0M235 112q3 3 6 0" stroke="#4A3428" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="230" cy="122" r="5" fill="#E48C78" opacity=".4"/>
+    <path d="M224 126q4 3 8 0" stroke="#4A3428" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M116 204c6-22 10-34 20-50" stroke="#E07A5F" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M204 204c-6-22-10-34-20-50" stroke="#4F8A80" stroke-width="16" fill="none" stroke-linecap="round"/>
+    ${HEART_BABY}
+    <circle cx="136" cy="152" r="8.5" fill="#F5CDAE"/><circle cx="184" cy="152" r="8.5" fill="#EDBE98"/>
+  </svg>`,
+  heart: `<svg viewBox="96 56 128 128" aria-hidden="true">${GRAD}
+    <circle cx="160" cy="120" r="62" fill="#F8E2D5"/>${HEART_BABY}</svg>`,
+  phone: `<svg viewBox="0 0 200 140" aria-hidden="true">
+    <ellipse cx="100" cy="82" rx="96" ry="54" fill="#F8E2D5"/>
+    <path d="M40 98C58 34 142 34 160 98" stroke="#E07A5F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+    <path d="M151 90l9 9 5-12" stroke="#E07A5F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36" cy="106" r="14" fill="#E07A5F"/><circle cx="164" cy="106" r="14" fill="#4F8A80"/>
+    <rect x="78" y="38" width="44" height="80" rx="10" fill="#fff" stroke="#3B2F2B" stroke-width="3"/>
+    <path d="M100 92c-9-6-14-11-14-17a6.5 6.5 0 0 1 14-3 6.5 6.5 0 0 1 14 3c0 6-5 11-14 17z" fill="#E07A5F"/>
+    <path d="M95 110h10" stroke="#3B2F2B" stroke-width="3" stroke-linecap="round"/>
+  </svg>`
+};
+let illuId = 0;
+const illu = (name, cls) => { const id = 'gHeart' + (++illuId); return ILLU[name].replace(/gHeart/g, id).replace('<svg ', `<svg class="illu ${cls || ''}" `); };
+
+function heartScore(m) {
+  const p = 'M35 60C14 46 2 33 3 19C4 9 12 3 20 4C26 4.5 31 8 35 14C39 8 44 4.5 50 4C58 3 66 9 67 19C68 33 56 46 35 60Z';
+  const top = 60 - 57 * m / 6;
+  return `<svg viewBox="0 0 70 64" aria-hidden="true"><defs><clipPath id="scoreClip"><path d="${p}"/></clipPath></defs>
+    <path d="${p}" fill="#FBE4DA"/>
+    <rect x="0" y="${top.toFixed(1)}" width="70" height="64" fill="url(#scoreGrad)" clip-path="url(#scoreClip)"/>
+    <defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A891"/><stop offset="1" stop-color="#E06A50"/></linearGradient></defs>
+    <path d="${p}" fill="none" stroke="#E07A5F" stroke-width="2"/></svg>`;
+}
+
+const VERDICTS = [
+  { min: 5, title: 'Вы во многом смотрите <em>в одну сторону</em>',
+    text: ['Это редкость и большая опора. Почти во всех темах ваши ответы рядом.',
+           'Даже у пар, которые хорошо понимают друг друга, после рождения ребенка что-то сдвигается. У нас с мужем после каждого ребенка был кризис, хотя отношения у нас прекрасные. Поэтому ниже темы, которые стоит иногда сверять, даже когда все хорошо.'],
+    textUneasy: ['Это редкость и большая опора. Почти во всех темах ваши ответы рядом.',
+           'При этом в некоторых темах кому-то из вас сейчас непросто. Так бывает, когда сил меньше, чем дел, даже если вы смотрите в одну сторону. У нас с мужем после каждого ребенка был кризис, хотя отношения у нас прекрасные. Ниже - где именно непросто и с чего начать разговор.'] },
+  { min: 3, title: 'Опора есть, и есть <em>о чем поговорить</em>',
+    text: ['В большей части тем вы рядом. Но в паре тем вы смотрите по-разному, или одному из вас там тяжелее, чем кажется другому.',
+           'Обычно именно такие темы и разводят пару, когда появляется ребенок: каждый уверен, что второй видит так же. Хорошо, что теперь это видно вам обоим.'] },
+  { min: 0, title: 'Вы во многом смотрите <em>по-разному</em>',
+    text: ['Пугаться здесь нечего. Так бывает у многих пар, просто обычно это всплывает в самый тяжелый момент: ребенок не спит, сил нет, и каждый молча обижается.',
+           'У вас есть возможность поговорить спокойно. Не обо всем сразу. Начните с одной темы, той, что стоит первой.'] }
+];
+
+// ===== СОСТОЯНИЕ =====
+const QUESTIONS = [];
+THEMES.forEach((th, ti) => { QUESTIONS.push({ ti, k: 1 }); QUESTIONS.push({ ti, k: 2 }); });
+const N = QUESTIONS.length; // 12
+
+let stage = 'have', mode = 'together', names = ['', ''];
+let answers = [[], []];
+let round = 0, qi = 0, locked = false;
+
+const SESSION_ID = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+let statsSent = false;
+
+const variant = () => stage === 'have' ? 'have' : 'plan';
+const pick = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x[variant()] : x;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function setStage(s) { stage = s; go('s-mode'); }
+function setMode(m) { mode = m; go('s-names'); setTimeout(() => document.getElementById('name1').focus(), 100); }
+
+function saveNames() {
+  const n1 = document.getElementById('name1').value.trim();
+  const n2 = document.getElementById('name2').value.trim();
+  const err = document.getElementById('names-err');
+  if (!n1 || !n2) { err.textContent = 'Напиши оба имени, они будут на диаграмме.'; return; }
+  err.textContent = '';
+  names = [n1, n2];
+  answers = [[], []];
+  round = 0; qi = 0;
+  showRoundIntro();
+}
+
+function showRoundIntro() {
+  const box = document.getElementById('round-box');
+  const n1 = esc(names[0]), n2 = esc(names[1]);
+  if (round === 0) {
+    box.innerHTML = `
+      ${illu('family', 'small')}
+      <div class="tag">Круг 1 из 2</div>
+      <h2>${n1}, начинаешь ты</h2>
+      <p class="lead">12 коротких вопросов. Отвечай так, как есть на самом деле. Правильных ответов нет.</p>
+      ${mode === 'together' ? `<p class="muted" style="margin-bottom:26px">${n2}, пока не подглядывай 🙂</p>` : '<div style="height:12px"></div>'}
+      <button class="btn btn-primary" onclick="startRound()">Поехали</button>`;
+  } else if (mode === 'together') {
+    box.innerHTML = `
+      ${illu('phone', 'icon')}
+      <div class="tag">Круг 2 из 2</div>
+      <h2>Спасибо!</h2>
+      <p class="lead">Твои ответы спрятаны, ${n2} их не увидит.</p>
+      <p class="muted" style="margin-bottom:26px">Передай телефон.</p>
+      <button class="btn btn-primary" onclick="startRound()">${n2}, начать</button>`;
+  } else {
+    box.innerHTML = `
+      ${illu('phone', 'icon')}
+      <div class="tag">Круг 2 из 2</div>
+      <h2>Теперь те же вопросы, но <em>за партнера</em></h2>
+      <p class="lead">Отвечай так, как, по-твоему, ответит ${n2}.</p>
+      <div style="height:12px"></div>
+      <button class="btn btn-primary" onclick="startRound()">Начать</button>`;
+  }
+  go('s-round');
+}
+
+function startRound() { qi = 0; renderQ(); go('s-q'); }
+
+function renderQ() {
+  const q = QUESTIONS[qi], th = THEMES[q.ti];
+  const text = pick(q.k === 1 ? th.q1 : th.q2);
+  const opts = pick(q.k === 1 ? th.o1 : th.o2);
+  const cur = answers[round][qi];
+
+  document.getElementById('q-count').textContent = `${qi + 1} из ${N}`;
+  document.getElementById('q-bar').innerHTML = [...Array(N).keys()].map(i => `<span class="${i <= qi ? 'on' : ''}"></span>`).join('');
+
+  const who = document.getElementById('q-who');
+  const col = round === 0 ? 'var(--p1)' : 'var(--p2)';
+  const initial = esc(names[round].charAt(0).toUpperCase());
+  if (round === 1 && mode === 'alone') {
+    who.className = 'who proxy';
+    who.innerHTML = `<i style="background:${col}">${initial}</i>Отвечаешь за партнера: ${esc(names[1])}`;
+  } else {
+    who.className = 'who';
+    who.innerHTML = `<i style="background:${col}">${initial}</i>Отвечает ${esc(names[round])}`;
+  }
+
+  const body = document.getElementById('q-body');
+  body.classList.remove('fade'); void body.offsetWidth; body.classList.add('fade');
+  body.innerHTML = `<div class="q-theme">${ico(th.id)}<div><b>${th.name}</b><small>Тема ${q.ti + 1} из 6</small></div></div>` +
+    `<div class="q-text">${esc(text)}</div>` +
+    opts.map((o, i) => `<button class="choice${cur === i + 1 ? ' selected' : ''}" onclick="answer(${i + 1}, this)">${esc(o)}</button>`).join('');
+
+  // Назад: только внутри своего круга. С первого вопроса первого круга - к именам.
+  document.getElementById('q-back').style.visibility = (round === 1 && qi === 0) ? 'hidden' : 'visible';
+  locked = false;
+}
+
+function answer(v, el) {
+  if (locked) return;
+  locked = true;
+  answers[round][qi] = v;
+  el.parentNode.querySelectorAll('.choice').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  setTimeout(() => {
+    if (qi < N - 1) { qi++; renderQ(); window.scrollTo(0, 0); }
+    else if (round === 0) { round = 1; showRoundIntro(); }
+    else { showReady(); }
+  }, 260);
+}
+
+function prevQ() {
+  if (qi > 0) { qi--; renderQ(); return; }
+  if (round === 0) go('s-names');
+}
+
+function showReady() {
+  const box = document.getElementById('round-box');
+  box.innerHTML = mode === 'together'
+    ? `${illu('heart', 'icon')}
+       <div class="tag">Готово</div>
+       <h2>${esc(names[0])}, ${esc(names[1])}, готово</h2>
+       <p class="lead" style="margin-bottom:26px">Сядьте рядом и посмотрите результат вместе.</p>
+       <button class="btn btn-primary" onclick="showResult()">Показать результат</button>`
+    : `${illu('heart', 'icon')}
+       <div class="tag">Готово</div>
+       <h2>Ответы собраны</h2>
+       <p class="lead" style="margin-bottom:26px">Сейчас покажу общую картину.</p>
+       <button class="btn btn-primary" onclick="showResult()">Показать результат</button>`;
+  go('s-round');
+}
+
+// ===== СРАВНЕНИЕ ПАРЫ =====
+function analyze() {
+  return THEMES.map((th, ti) => {
+    const v1 = answers[0][ti * 2], c1 = answers[0][ti * 2 + 1];
+    const v2 = answers[1][ti * 2], c2 = answers[1][ti * 2 + 1];
+    const dV = Math.abs(v1 - v2), dC = Math.abs(c1 - c2), minC = Math.min(c1, c2);
+    // Близость ответов: 0 делений - совпадаете, 1 - рядом, 2-3 - по-разному.
+    // Спокойствие (uneasy) на близость не влияет, это отдельный слой.
+    let status;
+    if (dV >= 2) status = 'views';
+    else if (dC >= 2) status = 'one';
+    else status = (dV === 0 && dC === 0) ? 'match' : 'near';
+    const close = status === 'match' || status === 'near';
+    const uneasy = close && minC <= 2;
+    const tension = 2 * dV + 2 * dC + (4 - minC);
+    return { th, ti, v1, c1, v2, c2, status, close, uneasy, tension };
+  });
+}
+
+// ===== ДИАГРАММА-ПАУТИНКА =====
+function radarSVG(res) {
+  const W = 360, H = 330, cx = 180, cy = 160, R = 100, n = 6;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const pt = (i, r) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Диаграмма: как каждому из вас в шести темах">`;
+  for (let lvl = 1; lvl <= 4; lvl++) {
+    const p = [...Array(n).keys()].map(i => pt(i, R * lvl / 4).map(x => x.toFixed(1)).join(',')).join(' ');
+    s += `<polygon points="${p}" fill="none" stroke="rgba(120,80,60,${lvl === 4 ? 0.22 : 0.10})" stroke-width="1" ${lvl === 4 ? 'fill="#FBF5EF"' : ''}/>`;
+  }
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pt(i, R);
+    s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(120,80,60,0.10)"/>`;
+  }
+  [['c1', 'var(--p1)'], ['c2', 'var(--p2)']].forEach(([key, col]) => {
+    const pts = res.map((r, i) => pt(i, R * r[key] / 4));
+    s += `<polygon points="${pts.map(p => p.map(x => x.toFixed(1)).join(',')).join(' ')}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    pts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/>`; });
+  });
+  const labels = ['Быт', 'Мы вдвоем', 'Воспитание', 'Время\nна себя', 'Ссоры', 'Работа\nи деньги'];
+  labels.forEach((lab, i) => {
+    const [x, y] = pt(i, R + 16);
+    const c = Math.cos(ang(i));
+    const anchor = Math.abs(c) < 0.1 ? 'middle' : (c > 0 ? 'start' : 'end');
+    const lines = lab.split('\n');
+    let y0 = y + 4;
+    if (i === 0) y0 = y - 4 - (lines.length - 1) * 14;
+    else if (i === 3) y0 = y + 12;
+    else y0 = y + 4 - (lines.length - 1) * 7;
+    s += `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anchor}" fill="#5E4E47" font-size="13" font-weight="700" font-family="Nunito, sans-serif">` +
+      lines.map((l, k) => `<tspan x="${x.toFixed(1)}" dy="${k === 0 ? 0 : 14}">${l}</tspan>`).join('') + `</text>`;
+  });
+  return s + '</svg>';
+}
+
+// ===== ЭКРАН РЕЗУЛЬТАТА =====
+const TG = '<svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.6 4.8 3.5c.8.6 1.9.1 2.1-.8l3-15.2c.2-1.1-.9-2-2-1.6z"/></svg>';
+function themeCard(r, isMain) {
+  const st = STATUS[r.status];
+  const o1 = pick(r.th.o1), o2 = pick(r.th.o2);
+  return `<div class="card${isMain ? ' main' : ''}">
+    <div class="card-head">${ico(r.th.id)}<div><div class="card-name">${r.th.name}</div><span class="chip" style="color:${st.color};background:${st.bg}">${st.label}</span>${r.uneasy ? '<div class="flag"><i></i>Кому-то из вас здесь непросто</div>' : ''}</div></div>
+    <div class="ans"><i style="background:var(--p1)"></i><div><span class="n">${esc(names[0])}:</span> ${esc(o1[r.v1 - 1])}<br><span class="f">${esc(o2[r.c1 - 1])}</span></div></div>
+    <div class="ans"><i style="background:var(--p2)"></i><div><span class="n">${esc(names[1])}:</span> ${esc(o1[r.v2 - 1])}<br><span class="f">${esc(o2[r.c2 - 1])}</span></div></div>
+    <div class="card-text">${esc(pick(r.th.t[r.close ? (r.uneasy ? 'uneasy' : 'match') : r.status]))}</div>
+  </div>`;
+}
+
+function ctaBlock(main) {
+  if (main.th.game) {
+    return `<div class="cta">
+      <div class="cta-label">${TG}Дальше - в моем канале</div>
+      <div class="cta-title">Время на себя</div>
+      <div class="cta-text">Сейчас я делаю для мам игру про то, как каждый день находить немного времени на себя. Маленькими шагами, без «надо» и без чувства вины. Пока не раскрываю все карты, но в канале расскажу о ней первой и позову первых мам попробовать.</div>
+      <a class="btn btn-primary" href="${GAME_URL}" target="_blank" rel="noopener" onclick="markCta('game')">Хочу узнать первой</a>
+    </div>`;
+  }
+  const lead = !main.close
+    ? `Больше всего вы расходитесь в теме «${main.th.name}».`
+    : main.uneasy
+      ? `Больше всего непросто в теме «${main.th.name}».`
+      : 'Сейчас вы во многом рядом. Но когда ребенок растет, взгляды тоже меняются.';
+  return `<div class="cta">
+    <div class="cta-label">${TG}Дальше - в моем канале</div>
+    <div class="cta-lead">${lead}</div>
+    <div class="cta-title">Что делать, если у вас разные взгляды на родительство</div>
+    <div class="cta-text">Я написала в канале, что помогает нам с мужем, когда мы смотрим по-разному, и с чего можно начать такой разговор.</div>
+    <a class="btn btn-primary" href="${POST_URL}" target="_blank" rel="noopener" onclick="markCta('post')">Перейти в Telegram</a>
+  </div>`;
+}
+
+function showResult() {
+  const res = analyze();
+  const sorted = [...res].sort((a, b) => b.tension - a.tension || a.ti - b.ti);
+  const main = sorted[0];
+  const matches = res.filter(r => r.close).length;
+  const verdict = VERDICTS.find(v => matches >= v.min);
+  const vText = (verdict.textUneasy && res.some(r => r.uneasy)) ? verdict.textUneasy : verdict.text;
+  const calmMain = main.close && !main.uneasy;
+
+  // О чем поговорить: темы, где расходитесь или кому-то непросто.
+  let talk = sorted.filter(r => !r.close || r.uneasy).slice(0, 3);
+  const keep = [];
+  if (talk.length < 2) {
+    sorted.filter(r => r.close && !r.uneasy).slice(0, 2 - talk.length).forEach(r => keep.push(r));
+  }
+
+  const n1 = esc(names[0]), n2 = esc(names[1]);
+  let h = `<div class="res-head">
+    ${illu('family', 'small')}
+    <div class="res-names"><span><i style="background:var(--p1)"></i>${n1}</span><span><i style="background:var(--p2)"></i>${n2}</span></div>
+    <h2>${verdict.title}</h2>
+    <div class="score">${heartScore(matches)}<div><b>${matches} из 6 тем</b><span>в которых вы рядом</span></div></div>
+    ${mode === 'alone' ? `<div class="proxy-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div>Ответы за партнера здесь - твоя догадка. Покажи этот экран партнеру и сверьтесь: где догадки совпали, а где нет. А еще лучше - пройдите вдвоем.</div></div>` : ''}
+  </div>
+  <div class="verdict">${vText.map(p => `<p>${p}</p>`).join('')}</div>
+
+  <div class="chart-box">
+    <div class="chart-title">Как каждому из вас в этих темах</div>
+    ${radarSVG(res)}
+    <div class="legend"><span><i style="background:var(--p1)"></i>${n1}</span><span><i style="background:var(--p2)"></i>${n2}</span></div>
+    <div class="chart-cap">Чем дальше от центра, тем спокойнее человеку в этой теме</div>
+  </div>
+
+  <div class="sec-title">${calmMain ? 'Что беречь в первую очередь' : 'Главное, о чем стоит поговорить'}</div>
+  ${themeCard(main, true)}
+  ${ctaBlock(main)}
+
+  <div class="sec-title">Вопросы друг другу</div>
+  <p class="muted" style="margin-bottom:14px">Задайте их друг другу сегодня вечером. Без телефона, по очереди.</p>
+  ${talk.map(r => `<div class="talk"><div class="talk-name">${ico(r.th.id, true)}${r.th.name}</div>${pick(r.th.talk).map(q => `<q>${esc(q)}</q>`).join('')}</div>`).join('')}
+  ${keep.map(r => `<div class="talk"><div class="talk-name">${ico(r.th.id, true)}${r.th.name} · <em>что беречь</em></div>${pick(r.th.talk).map(q => `<q>${esc(q)}</q>`).join('')}</div>`).join('')}
+
+  <div class="sec-title">Все темы</div>
+  ${sorted.slice(1).map(r => themeCard(r, false)).join('')}
+
+  <div class="foot">
+    ${mode === 'alone' ? `<button class="btn btn-primary" onclick="restart('together')">Пройти вдвоем</button>` : ''}
+    <button class="btn btn-ghost" onclick="restart()">Пройти еще раз</button>
+  </div>`;
+
+  document.getElementById('result-box').innerHTML = h;
+  go('s-result');
+  sendStats(res, main, matches);
+}
+
+function restart(m) {
+  answers = [[], []]; round = 0; qi = 0;
+  if (m) { mode = m; showRoundIntro(); } else { go('s-intro'); }
+}
+
+// ===== СТАТИСТИКА (Google-таблица через Apps Script) =====
+// Имена не отправляем. Отправка тихая: если не ушла, тест работает как обычно.
+function sendStats(res, main, matches) {
+  if (statsSent || !STATS_WEBHOOK || STATS_WEBHOOK.indexOf('script.google.com') === -1) return;
+  statsSent = true;
+  const payload = {
+    session_id: SESSION_ID,
+    stage: stage,
+    mode: mode,
+    a1: answers[0].join(','),
+    a2: answers[1].join(','),
+    statuses: res.map(r => r.th.id + ':' + r.status + (r.uneasy ? '+u' : '')).join(','),
+    main: main.th.id,
+    matches: matches
+  };
+  try {
+    fetch(STATS_WEBHOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(() => {});
+  } catch (e) {}
+}
+
+function markCta(target) {
+  if (!STATS_WEBHOOK || STATS_WEBHOOK.indexOf('script.google.com') === -1) return;
+  const payload = JSON.stringify({ session_id: SESSION_ID, mark_cta: target });
+  try {
+    if (navigator.sendBeacon) navigator.sendBeacon(STATS_WEBHOOK, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
+    else fetch(STATS_WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload }).catch(() => {});
+  } catch (e) {}
+}
+
+document.querySelectorAll('.illu-slot').forEach(el => {
+  el.outerHTML = illu(el.dataset.illu, el.classList.contains('small') ? 'small' : (el.dataset.illu === 'family' ? '' : 'icon'));
+});
+document.getElementById('name2').addEventListener('keydown', e => { if (e.key === 'Enter') saveNames(); });
+document.getElementById('name1').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('name2').focus(); });
+</script>
+</body>
+</html>
