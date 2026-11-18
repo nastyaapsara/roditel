@@ -131,7 +131,7 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 .chart-box { background: var(--surface); border-radius: 24px; padding: 18px 8px 16px; margin: 22px 0; box-shadow: var(--shadow); }
 .chart-title { text-align: center; font-family: 'Lora', serif; font-size: 19px; font-weight: 600; margin-bottom: 2px; }
 .chart-box svg { display: block; width: 100%; height: auto; }
-.legend { display: flex; justify-content: center; gap: 20px; font-size: 15px; font-weight: 700; margin-top: 4px; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; padding: 0 12px; font-size: 15px; font-weight: 700; margin-top: 4px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 .chart-cap { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; padding: 0 16px; }
@@ -164,6 +164,16 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 .cta-title { font-family: 'Lora', serif; font-weight: 600; font-size: 23px; line-height: 1.3; margin-bottom: 10px; }
 .cta-text { font-size: 16px; margin-bottom: 20px; }
 .foot { padding: 20px 0 60px; }
+.ask { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 18px; line-height: 1.4; padding: 12px 14px; background: var(--bg); border-radius: 14px; margin-top: 12px; quotes: '«' '»'; }
+.contract { background: var(--surface); border-radius: 22px; padding: 20px 18px 16px; margin-bottom: 14px; box-shadow: var(--shadow); border: 2px solid var(--accent-soft); }
+.c-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.c-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.c-head { font-family: 'Lora', serif; font-weight: 600; font-size: 17px; margin-bottom: 4px; }
+.c-head span { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 800; border-radius: 20px; padding: 2px 9px; margin-left: 6px; vertical-align: 2px; }
+.c-head .keep { color: var(--st-match); background: #E6F2EB; }
+.c-head .talk { color: var(--accent-dark); background: var(--accent-soft); }
+.c-text { font-size: 15px; }
+.c-sign { text-align: center; font-family: 'Lora', serif; font-style: italic; color: var(--accent-dark); font-size: 18px; padding-top: 16px; }
 </style>
 </head>
 <body>
@@ -174,7 +184,7 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
     <div data-illu="family" class="illu-slot"></div>
     <div class="tag">Тест для пары</div>
     <h1>Насколько вы совпадаете <em>как родители</em></h1>
-    <p class="lead">Шесть тем, из-за которых пары чаще всего отдаляются после рождения ребенка. Вы отвечаете по очереди на одном телефоне и не видите ответы друг друга. В конце - общая картина: где вы смотрите в одну сторону и о чем стоит поговорить.</p>
+    <p class="lead">Шесть тем, из-за которых пары чаще всего отдаляются после рождения ребенка. Вы отвечаете по очереди на одном телефоне и не видите ответы друг друга. В конце - общая картина вашей пары: какие вы, в чем ваша сила, где вы уязвимы, и договор, который можно заключить вдвоем. Ответы друг друга вы не увидите.</p>
     <div class="meta">
       <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6-7 минут</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15.5 14.2c2.9-.5 5.5 1.6 5.5 4.8"/></svg>Для двоих</span>
@@ -262,8 +272,8 @@ const STATS_WEBHOOK = '';
 const THEMES = [
   {
     id: 'byt', name: 'Быт',
-    q1: { plan: 'Как ты видишь дела с ребенком и домом в первый год?', have: 'Как у вас сейчас устроены дела с детьми и домом?' },
-    o1: ['Почти все на маме', 'Больше на маме, папа помогает, когда попросят', 'У папы есть свои дела с ребенком, он делает их сам', 'Делим примерно поровну'],
+    q1: { plan: 'Кто будет держать в голове дела с ребенком и домом: что купить, кого записать, о чем договориться с няней?', have: 'Кто у вас держит в голове дела с детьми и домом: что купить, кого записать, о чем договориться с няней?' },
+    o1: ['Почти все держит мама', 'В основном мама, папа подключается, когда попросят', 'У каждого свой круг дел, напоминать не нужно', 'Все держим вдвоем и решаем вместе'],
     q2: { plan: 'Насколько тебе спокойно за то, как вы поделите быт?', have: 'Как тебе с тем, как это устроено?' },
     o2: { plan: ['Тревожно', 'Есть сомнения', 'Скорее спокойно', 'Спокойно'], have: ['Тяжело', 'Бывает непросто', 'В целом хорошо', 'Мне хорошо'] },
     t: {
@@ -286,7 +296,7 @@ const THEMES = [
   {
     id: 'vdvoem', name: 'Мы вдвоем',
     q1: 'Сколько времени только вдвоем нужно вашей паре, когда в доме маленький ребенок?',
-    o1: ['Сейчас главное - ребенок, мы подождем', 'Найдется само, когда получится', 'Выбираться вдвоем раз в месяц', 'Каждую неделю что-то только для нас'],
+    o1: ['Пока не до этого, главное - ребенок', 'Пару раз в год, на праздники', 'Раз в месяц выбираться вдвоем', 'Каждую неделю хотя бы вечер только для нас'],
     q2: { plan: 'Насколько тебе спокойно за вашу близость после рождения ребенка?', have: 'Как тебе сейчас в вашей близости: в разговорах, нежности, времени вдвоем?' },
     o2: { plan: ['Тревожно', 'Есть сомнения', 'Скорее спокойно', 'Спокойно, мы справимся'], have: ['Мне очень не хватает нас', 'Бывает одиноко', 'В целом хорошо', 'Нам хорошо вдвоем'] },
     t: {
@@ -303,7 +313,7 @@ const THEMES = [
   {
     id: 'vospitanie', name: 'Воспитание',
     q1: { plan: 'Если вы по-разному видите, что ребенку можно, а что нельзя, как вы будете решать?', have: 'Когда вы по-разному видите, что детям можно, а что нельзя, как это обычно решается?' },
-    o1: ['Каждый решает сам, когда он с ребенком', 'Последнее слово за одним из нас', 'Договариваемся каждый раз заново', 'У нас общие правила, спорное обсуждаем без ребенка'],
+    o1: ['Обычно выясняем прямо при ребенке', 'Решает тот, кто сейчас с ребенком', 'Последнее слово за одним из нас', 'Обсуждаем без ребенка и решаем вместе'],
     q2: { plan: 'Насколько, по-твоему, вы совпадаете во взглядах на воспитание?', have: 'Как тебе в том, как вы вдвоем воспитываете детей?' },
     o2: { plan: ['Совсем по-разному', 'Во многом по-разному', 'В главном совпадаем', 'Совпадаем'], have: ['Часто спорим, мне тяжело', 'Бывают споры без договоренности', 'Спорим, но договариваемся', 'Мы в этом заодно'] },
     t: {
@@ -323,7 +333,7 @@ const THEMES = [
   {
     id: 'vremya', name: 'Время на себя', game: true,
     q1: 'Сколько времени на себя нужно каждому из родителей маленького ребенка?',
-    o1: ['Пока ребенок маленький, можно потерпеть', 'Сколько останется после всех дел', 'Пара часов в неделю у каждого', 'Немного каждый день у каждого'],
+    o1: ['Пока ребенок маленький, можно обойтись', 'Когда получится, без расписания', 'Пара часов в неделю у каждого', 'Хотя бы час каждый день у каждого'],
     q2: { plan: 'Как думаешь, после рождения ребенка у тебя останется время на себя?', have: 'Есть ли у тебя сейчас время на себя без чувства вины?' },
     o2: { plan: ['Вряд ли', 'Будет непросто', 'Скорее да', 'Да, мы это устроим'], have: ['Почти нет', 'Редко, и с чувством вины', 'Иногда бывает', 'Да, регулярно'] },
     t: {
@@ -348,7 +358,7 @@ const THEMES = [
     q1: 'Когда тебя что-то задело в отношениях, как тебе естественнее поступить?',
     o1: ['Промолчать, само пройдет', 'Остыть, а потом спокойно поговорить', 'Обсудить в тот же день', 'Сказать сразу, как есть'],
     q2: 'Как вы обычно выходите из ссор?',
-    o2: ['Подолгу не разговариваем', 'Миримся, но осадок остается', 'Миримся и обсуждаем, что случилось', 'Быстро находим друг друга'],
+    o2: ['Можем долго не разговаривать', 'Миримся, но осадок остается', 'Миримся, но не всегда обсуждаем, что случилось', 'Миримся и спокойно обсуждаем, что случилось'],
     t: {
       match: 'Когда что-то задело, вы ведете себя похоже и умеете мириться. Это опора, которая очень пригодится в недосыпе: после рождения ребенка ссор обычно становится больше просто от усталости.',
       views: 'Когда что-то задело, вы реагируете по-разному: один хочет обсудить сразу, а другому сначала нужны время и тишина. Так один давит, второй закрывается, и оба чувствуют, что их не слышат. У нас есть правило, и оно касается нас обоих: «Стоп. Давай немного остынем и потом спокойно поговорим».',
@@ -616,7 +626,8 @@ function analyze() {
     const close = status === 'match' || status === 'near';
     const uneasy = close && minC <= 2;
     const tension = 2 * dV + 2 * dC + (4 - minC);
-    return { th, ti, v1, c1, v2, c2, status, close, uneasy, tension };
+    const near = 4 - Math.max(dV, dC), calm = (c1 + c2) / 2;
+    return { th, ti, v1, c1, v2, c2, status, close, uneasy, tension, near, calm, minC };
   });
 }
 
@@ -634,7 +645,7 @@ function radarSVG(res) {
     const [x, y] = pt(i, R);
     s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(120,80,60,0.10)"/>`;
   }
-  [['c1', 'var(--p1)'], ['c2', 'var(--p2)']].forEach(([key, col]) => {
+  [['calm', 'var(--p1)'], ['near', 'var(--p2)']].forEach(([key, col]) => {
     const pts = res.map((r, i) => pt(i, R * r[key] / 4));
     s += `<polygon points="${pts.map(p => p.map(x => x.toFixed(1)).join(',')).join(' ')}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
     pts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/>`; });
@@ -657,15 +668,77 @@ function radarSVG(res) {
 
 // ===== ЭКРАН РЕЗУЛЬТАТА =====
 const TG = '<svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.6 4.8 3.5c.8.6 1.9.1 2.1-.8l3-15.2c.2-1.1-.9-2-2-1.6z"/></svg>';
-function themeCard(r, isMain) {
-  const st = STATUS[r.status];
-  const o1 = pick(r.th.o1), o2 = pick(r.th.o2);
-  return `<div class="card${isMain ? ' main' : ''}">
-    <div class="card-head">${ico(r.th.id)}<div><div class="card-name">${r.th.name}</div><span class="chip" style="color:${st.color};background:${st.bg}">${st.label}</span>${r.uneasy ? '<div class="flag"><i></i>Кому-то из вас здесь непросто</div>' : ''}</div></div>
-    <div class="ans"><i style="background:var(--p1)"></i><div><span class="n">${esc(names[0])}:</span> ${esc(o1[r.v1 - 1])}<br><span class="f">${esc(o2[r.c1 - 1])}</span></div></div>
-    <div class="ans"><i style="background:var(--p2)"></i><div><span class="n">${esc(names[1])}:</span> ${esc(o1[r.v2 - 1])}<br><span class="f">${esc(o2[r.c2 - 1])}</span></div></div>
-    <div class="card-text">${esc(pick(r.th.t[r.close ? (r.uneasy ? 'uneasy' : 'match') : r.status]))}</div>
-  </div>`;
+const PAIR_TYPES = {
+  team:   { name: 'Одна команда', em: 'команда', text: ['Вы смотрите на семейную жизнь похоже, и вам обоим в ней спокойно. Вы умеете договариваться, даже если не всегда говорите об этом вслух.', 'Такие пары легче проходят первые годы с ребенком. Мне кажется, самое важное здесь - продолжать сверяться. Дети растут, и вместе с ними меняется все остальное.'] },
+  tired:  { name: 'Команда без передышки', em: 'без передышки', text: ['Вы заодно почти во всем, и это ваша большая опора. Но сил сейчас меньше, чем дел, и вам бывает непросто.', 'Так часто бывает у пар с маленькими детьми: каждый тянет свое и молчит, чтобы не нагружать второго. Договариваться заново вам почти не о чем. Вам больше нужны передышка и разговоры о том, как каждый из вас себя чувствует.'] },
+  own:    { name: 'Каждый в своем ритме', em: 'в своем ритме', text: ['Вы по-разному видите многие вещи, и пока вас это не тревожит. Каждый живет в своем ритме, и вам так удобно.', 'Обычно это работает, пока в жизни мало нагрузки. С ребенком разные взгляды встречаются каждый день: кто встает ночью, кто решает, кто отдыхает. Проговорить их лучше сейчас, пока это спокойный разговор.'] },
+  cross:  { name: 'На перекрестке', em: 'перекрестке', text: ['Вы во многом смотрите по-разному, и кому-то из вас сейчас тяжело. Это честная картина, и пугаться здесь нечего.', 'У нас с мужем после каждого ребенка был кризис, хотя отношения у нас прекрасные. Мне помогло говорить о своих чувствах без претензий: «Мне очень не хватает нас». Начните с одного пункта договора ниже, с того, что ближе всего.'] }
+};
+
+const STRENGTH = {
+  byt: 'Вы похоже делите дела и заботы о доме. Никто не тащит все один.',
+  vdvoem: 'Вы оба бережете время только для вас двоих.',
+  vospitanie: 'Вы заодно в том, что ребенку можно, а что нельзя. Ему с вами понятно и спокойно.',
+  vremya: 'У каждого из вас есть право на отдых, и вы даете его друг другу.',
+  ssory: 'Вы похоже реагируете на обиды и умеете мириться.',
+  dengi: 'Вы договорились о работе и деньгах, и это снимает много невысказанного.'
+};
+const RISK = {
+  byt: ['Здесь легко копится усталость и обида, что второй не видит, сколько всего на тебе.', 'Что из домашних дел ты делаешь, а я этого даже не замечаю?'],
+  vdvoem: ['После рождения ребенка время вдвоем уходит первым, тихо и без ссор.', 'Чего тебе сейчас не хватает от меня больше всего?'],
+  vospitanie: ['Когда родители решают по-разному, ребенок учится лавировать между вами.', 'Какое правило для ребенка для тебя самое важное?'],
+  vremya: ['Жизнь без пауз быстро превращается в раздражение, даже на самых близких.', 'Свободный час только для тебя: на что ты его потратишь?'],
+  ssory: ['Здесь легко остаться с осадком, даже когда вы уже помирились.', 'Что тебе помогает остыть после ссоры?'],
+  dengi: ['О деньгах в паре редко говорят вслух, и напряжение выходит в ссорах совсем о другом.', 'Что в наших деньгах тебя тревожит, но ты об этом молчишь?']
+};
+const CONTRACT = {
+  byt: { keep: 'Мы сохраняем, как у нас поделены дела. Раз в месяц спрашиваем друг друга: тебе так все еще удобно?',
+         talk: 'Мы выписываем все дела по дому и с ребенком за неделю и делим их заново. Каждый берет свои дела целиком, чтобы второму не нужно было напоминать. Что можно, отдаем помощникам без чувства вины.' },
+  vdvoem: { keep: 'Мы бережем наше время вдвоем. Один вечер в неделю только для нас, без детей и телефонов.',
+            talk: 'Раз в неделю у нас вечер только для нас двоих. Наш день: ____. Если не получилось, переносим на другой день.' },
+  vospitanie: { keep: 'У нас общие правила для детей. Когда расходимся, обсуждаем это без ребенка.',
+                talk: 'Мы выбираем три главных правила для ребенка и держимся их оба. Спорное обсуждаем без ребенка, а при нем поддерживаем друг друга.' },
+  vremya: { keep: 'У каждого из нас есть время на себя, и мы его друг другу даем.',
+            talk: 'У каждого из нас есть свое время на себя: у меня ____, у тебя ____. В это время второй берет детей и дом на себя.' },
+  ssory: { keep: 'Мы ссоримся и миримся так, как у нас уже получается. Обиду не уносим в следующий день.',
+           talk: 'Если ссора разгорается, любой из нас может сказать: «Стоп. Давай немного остынем и потом спокойно поговорим». И мы правда возвращаемся к разговору, в тот же день или на следующий.' },
+  dengi: { keep: 'Мы спокойно говорим о работе и деньгах. Раз в месяц сверяем, что тратим и на что копим.',
+           talk: 'Раз в месяц мы садимся и спокойно говорим о деньгах: что тратим, на что копим, кто за что отвечает. И о том, как каждый из нас видит работу мамы в ближайший год.' }
+};
+
+function pairType(matches, res) {
+  const calm = res.reduce((a, r) => a + r.calm, 0) / res.length;
+  const close = matches >= 4, easy = calm >= 2.75;
+  return close ? (easy ? 'team' : 'tired') : (easy ? 'own' : 'cross');
+}
+
+function riskLabel(r) {
+  return r.status === 'views' ? 'Смотрите по-разному' : r.status === 'one' ? 'Одному из вас тяжелее' : 'Кому-то из вас непросто';
+}
+
+function contractData(res, n1, n2) {
+  const items = res.map((r, i) => {
+    const ok = r.close && !r.uneasy;
+    return { n: i + 1, name: r.th.name, tag: ok ? 'Сохраняем' : 'Договариваемся', text: ok ? CONTRACT[r.th.id].keep : CONTRACT[r.th.id].talk };
+  });
+  const d = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ г\.?$/, '');
+  return { items, sign: `${n1} ♡ ${n2} · ${d}` };
+}
+
+function copyContract() {
+  const c = window.__contract;
+  const text = 'Наш семейный договор\n\n' + c.items.map(i => `${i.n}. ${i.name}. ${i.text}`).join('\n\n') + '\n\n' + c.sign;
+  const done = () => { const b = document.getElementById('copy-btn'); if (b) { b.textContent = 'Скопировано'; setTimeout(() => { b.textContent = 'Скопировать договор'; }, 2200); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  document.body.removeChild(ta);
 }
 
 function ctaBlock(main) {
@@ -677,16 +750,10 @@ function ctaBlock(main) {
       <a class="btn btn-primary" href="${GAME_URL}" target="_blank" rel="noopener" onclick="markCta('game')">Хочу узнать первой</a>
     </div>`;
   }
-  const lead = !main.close
-    ? `Больше всего вы расходитесь в теме «${main.th.name}».`
-    : main.uneasy
-      ? `Больше всего непросто в теме «${main.th.name}».`
-      : 'Сейчас вы во многом рядом. Но когда ребенок растет, взгляды тоже меняются.';
   return `<div class="cta">
     <div class="cta-label">${TG}Дальше - в моем канале</div>
-    <div class="cta-lead">${lead}</div>
     <div class="cta-title">Что делать, если у вас разные взгляды на родительство</div>
-    <div class="cta-text">Я написала в канале, что помогает нам с мужем, когда мы смотрим по-разному, и с чего можно начать такой разговор.</div>
+    <div class="cta-text">Я пишу в канале, что помогает нам с мужем, когда мы смотрим по-разному, и с чего можно начать такой разговор.</div>
     <a class="btn btn-primary" href="${POST_URL}" target="_blank" rel="noopener" onclick="markCta('post')">Перейти в Telegram</a>
   </div>`;
 }
@@ -696,45 +763,53 @@ function showResult() {
   const sorted = [...res].sort((a, b) => b.tension - a.tension || a.ti - b.ti);
   const main = sorted[0];
   const matches = res.filter(r => r.close).length;
-  const verdict = VERDICTS.find(v => matches >= v.min);
-  const vText = (verdict.textUneasy && res.some(r => r.uneasy)) ? verdict.textUneasy : verdict.text;
-  const calmMain = main.close && !main.uneasy;
+  const typeKey = pairType(matches, res);
+  const pt = PAIR_TYPES[typeKey];
 
-  // О чем поговорить: темы, где расходитесь или кому-то непросто.
-  let talk = sorted.filter(r => !r.close || r.uneasy).slice(0, 3);
-  const keep = [];
-  if (talk.length < 2) {
-    sorted.filter(r => r.close && !r.uneasy).slice(0, 2 - talk.length).forEach(r => keep.push(r));
-  }
+  const strong = res.filter(r => r.close && !r.uneasy).sort((a, b) => a.tension - b.tension || a.ti - b.ti).slice(0, 3);
+  const risks = sorted.filter(r => !r.close || r.uneasy).slice(0, 3);
 
   const n1 = esc(names[0]), n2 = esc(names[1]);
-  let h = `<div class="res-head">
+  const con = contractData(res, names[0], names[1]);
+  window.__contract = con;
+
+  const h = `<div class="res-head">
     ${illu('family', 'small')}
-    <div class="res-names"><span><i style="background:var(--p1)"></i>${n1}</span><span><i style="background:var(--p2)"></i>${n2}</span></div>
-    <h2>${verdict.title}</h2>
-    <div class="score">${heartScore(matches)}<div><b>${matches} из 6 тем</b><span>в которых вы рядом</span></div></div>
+    <div class="res-names">${n1} и ${n2}</div>
+    <div class="tag" style="align-self:center">Тип вашей пары</div>
+    <h2>${pt.name}</h2>
     ${mode === 'alone' ? `<div class="proxy-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div>Ответы за партнера здесь - твоя догадка. Покажи этот экран партнеру и сверьтесь: где догадки совпали, а где нет. А еще лучше - пройдите вдвоем.</div></div>` : ''}
   </div>
-  <div class="verdict">${vText.map(p => `<p>${p}</p>`).join('')}</div>
+  <div class="verdict">${pt.text.map(p => `<p>${p}</p>`).join('')}</div>
+  <div class="score">${heartScore(matches)}<div><b>${matches} из 6 тем</b><span>в которых вы рядом</span></div></div>
+
+  <div class="sec-title">Ваши сильные стороны</div>
+  ${strong.length ? strong.map(r => `<div class="card"><div class="card-head">${ico(r.th.id)}<div class="card-name">${r.th.name}</div></div><div class="card-text" style="margin-top:0">${STRENGTH[r.th.id]}</div></div>`).join('')
+    : `<div class="card"><div class="card-text" style="margin-top:0">Вы прошли этот тест вдвоем. Значит, вам обоим не все равно, и это уже очень много.</div></div>`}
+
+  <div class="sec-title">Где вы уязвимы</div>
+  ${risks.length ? risks.map(r => `<div class="card"><div class="card-head">${ico(r.th.id)}<div><div class="card-name">${r.th.name}</div><span class="chip" style="color:${r.status === 'views' ? 'var(--st-views)' : r.status === 'one' ? 'var(--st-one)' : 'var(--st-uneasy)'};background:${r.status === 'views' ? '#FBE5E2' : r.status === 'one' ? '#FAEEDB' : '#E5EDF7'}">${riskLabel(r)}</span></div></div>
+      <div class="card-text" style="margin-top:0">${RISK[r.th.id][0]}</div>
+      <q class="ask">${RISK[r.th.id][1]}</q></div>`).join('')
+    : `<div class="card"><div class="card-text" style="margin-top:0">У пар, где все хорошо, самое уязвимое место - уверенность, что так будет всегда. Мне помогает сверяться хотя бы раз в пару месяцев.</div></div>`}
 
   <div class="chart-box">
-    <div class="chart-title">Как каждому из вас в этих темах</div>
+    <div class="chart-title">Ваша пара по шести темам</div>
     ${radarSVG(res)}
-    <div class="legend"><span><i style="background:var(--p1)"></i>${n1}</span><span><i style="background:var(--p2)"></i>${n2}</span></div>
-    <div class="chart-cap">Чем дальше от центра, тем спокойнее человеку в этой теме</div>
+    <div class="legend"><span><i style="background:var(--p2)"></i>Насколько вы рядом</span><span><i style="background:var(--p1)"></i>Насколько вам спокойно</span></div>
+    <div class="chart-cap">Чем дальше от центра, тем лучше</div>
   </div>
 
-  <div class="sec-title">${calmMain ? 'Что беречь в первую очередь' : 'Главное, о чем стоит поговорить'}</div>
-  ${themeCard(main, true)}
+  <div class="sec-title">Наш семейный договор</div>
+  <p class="muted" style="margin-bottom:14px">Прочитайте вслух вдвоем. Что подходит, оставьте. Что нет, перепишите под себя.</p>
+  <div class="contract">
+    ${con.items.map(i => `<div class="c-item"><div class="c-num">${i.n}</div><div><div class="c-head">${i.name} <span class="${i.tag === 'Сохраняем' ? 'keep' : 'talk'}">${i.tag}</span></div><div class="c-text">${esc(i.text)}</div></div></div>`).join('')}
+    <div class="c-sign">${esc(con.sign)}</div>
+  </div>
+  <button class="btn btn-primary" id="copy-btn" onclick="copyContract()">Скопировать договор</button>
+
+  <div style="height:26px"></div>
   ${ctaBlock(main)}
-
-  <div class="sec-title">Вопросы друг другу</div>
-  <p class="muted" style="margin-bottom:14px">Задайте их друг другу сегодня вечером. Без телефона, по очереди.</p>
-  ${talk.map(r => `<div class="talk"><div class="talk-name">${ico(r.th.id, true)}${r.th.name}</div>${pick(r.th.talk).map(q => `<q>${esc(q)}</q>`).join('')}</div>`).join('')}
-  ${keep.map(r => `<div class="talk"><div class="talk-name">${ico(r.th.id, true)}${r.th.name} · <em>что беречь</em></div>${pick(r.th.talk).map(q => `<q>${esc(q)}</q>`).join('')}</div>`).join('')}
-
-  <div class="sec-title">Все темы</div>
-  ${sorted.slice(1).map(r => themeCard(r, false)).join('')}
 
   <div class="foot">
     ${mode === 'alone' ? `<button class="btn btn-primary" onclick="restart('together')">Пройти вдвоем</button>` : ''}
@@ -743,7 +818,7 @@ function showResult() {
 
   document.getElementById('result-box').innerHTML = h;
   go('s-result');
-  sendStats(res, main, matches);
+  sendStats(res, main, matches, typeKey);
 }
 
 function restart(m) {
@@ -753,7 +828,7 @@ function restart(m) {
 
 // ===== СТАТИСТИКА (Google-таблица через Apps Script) =====
 // Имена не отправляем. Отправка тихая: если не ушла, тест работает как обычно.
-function sendStats(res, main, matches) {
+function sendStats(res, main, matches, typeKey) {
   if (statsSent || !STATS_WEBHOOK || STATS_WEBHOOK.indexOf('script.google.com') === -1) return;
   statsSent = true;
   const payload = {
@@ -764,7 +839,8 @@ function sendStats(res, main, matches) {
     a2: answers[1].join(','),
     statuses: res.map(r => r.th.id + ':' + r.status + (r.uneasy ? '+u' : '')).join(','),
     main: main.th.id,
-    matches: matches
+    matches: matches,
+    type: typeKey
   };
   try {
     fetch(STATS_WEBHOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(() => {});
