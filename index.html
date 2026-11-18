@@ -173,6 +173,15 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 .c-head .keep { color: var(--st-match); background: #E6F2EB; }
 .c-head .talk { color: var(--accent-dark); background: var(--accent-soft); }
 .c-text { font-size: 15px; }
+.howto { background: var(--surface); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow-sm); font-size: 15px; }
+.howto b { display: block; font-family: 'Lora', serif; font-size: 17px; margin-bottom: 6px; }
+.howto p { margin-bottom: 8px; }
+.howto p:last-child { margin-bottom: 0; }
+.c-ask { margin-top: 10px; background: var(--bg); border-radius: 14px; padding: 10px 14px; font-size: 14px; }
+.c-ask b { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 4px; }
+.c-ask ul { list-style: none; }
+.c-ask li { padding: 3px 0 3px 14px; position: relative; }
+.c-ask li::before { content: ''; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .c-sign { text-align: center; font-family: 'Lora', serif; font-style: italic; color: var(--accent-dark); font-size: 18px; padding-top: 16px; }
 </style>
 </head>
@@ -706,6 +715,16 @@ const CONTRACT = {
            talk: 'Раз в месяц мы садимся и спокойно говорим о деньгах: что тратим, на что копим, кто за что отвечает. И о том, как каждый из нас видит работу мамы в ближайший год.' }
 };
 
+const CONTRACT_Q = {
+  byt: ['Какие дела по дому и с ребенком сейчас делает каждый из нас?', 'Какое одно дело ты хочешь отдать насовсем? Что можно передать помощникам?', 'Как мы заметим, что быт стал тяжелым, и скажем об этом вовремя?'],
+  vdvoem: ['Какой день и время в неделе подходят нам обоим?', 'Что мы хотим делать в этот вечер?', 'Что делаем, если вечер не получился?'],
+  vospitanie: ['Какие три правила для ребенка самые важные для каждого из нас?', 'Какой знак мы подаем друг другу, когда хотим обсудить спорное без ребенка?', 'В каких вопросах чье слово решающее?'],
+  vremya: ['Сколько времени на себя нужно каждому из нас в неделю?', 'На что ты хочешь его потратить?', 'Как второй берет на себя детей и дом в это время?'],
+  ssory: ['Что помогает тебе остыть?', 'Какие слова во время ссоры ранят тебя сильнее всего?', 'Когда и как мы возвращаемся к разговору после паузы?'],
+  dengi: ['Как каждый из нас видит работу мамы в ближайший год?', 'Что мы тратим, на что копим, кто за что отвечает?', 'Что в деньгах тебя тревожит, но ты об этом молчишь?']
+};
+const CONTRACT_HOWTO = ['Возьмите листок бумаги и ручку. Запишите договор от сегодняшнего числа: по каждому пункту ответьте на вопросы под ним, а в конце оба подпишитесь.', 'Такие договоры можно перезаключать, когда меняются обстоятельства: родился ребенок, сменилась работа, стало тяжелее. Это нормально.'];
+
 function pairType(matches, res) {
   const calm = res.reduce((a, r) => a + r.calm, 0) / res.length;
   const close = matches >= 4, easy = calm >= 2.75;
@@ -719,7 +738,7 @@ function riskLabel(r) {
 function contractData(res, n1, n2) {
   const items = res.map((r, i) => {
     const ok = r.close && !r.uneasy;
-    return { n: i + 1, name: r.th.name, tag: ok ? 'Сохраняем' : 'Договариваемся', text: ok ? CONTRACT[r.th.id].keep : CONTRACT[r.th.id].talk };
+    return { n: i + 1, name: r.th.name, tag: ok ? 'Сохраняем' : 'Договариваемся', text: ok ? CONTRACT[r.th.id].keep : CONTRACT[r.th.id].talk, q: CONTRACT_Q[r.th.id] };
   });
   const d = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ г\.?$/, '');
   return { items, sign: `${n1} ♡ ${n2} · ${d}` };
@@ -727,7 +746,9 @@ function contractData(res, n1, n2) {
 
 function copyContract() {
   const c = window.__contract;
-  const text = 'Наш семейный договор\n\n' + c.items.map(i => `${i.n}. ${i.name}. ${i.text}`).join('\n\n') + '\n\n' + c.sign;
+  const text = 'Наш семейный договор\n\n' + CONTRACT_HOWTO.join('\n') + '\n\n' +
+    c.items.map(i => `${i.n}. ${i.name}. ${i.text}\nПодумайте вдвоем:\n` + i.q.map(q => '- ' + q).join('\n')).join('\n\n') +
+    '\n\nДата и подписи: ' + c.sign;
   const done = () => { const b = document.getElementById('copy-btn'); if (b) { b.textContent = 'Скопировано'; setTimeout(() => { b.textContent = 'Скопировать договор'; }, 2200); } };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
@@ -801,9 +822,9 @@ function showResult() {
   </div>
 
   <div class="sec-title">Наш семейный договор</div>
-  <p class="muted" style="margin-bottom:14px">Прочитайте вслух вдвоем. Что подходит, оставьте. Что нет, перепишите под себя.</p>
+  <div class="howto"><b>Как заключить договор</b>${CONTRACT_HOWTO.map(t => `<p>${t}</p>`).join('')}</div>
   <div class="contract">
-    ${con.items.map(i => `<div class="c-item"><div class="c-num">${i.n}</div><div><div class="c-head">${i.name} <span class="${i.tag === 'Сохраняем' ? 'keep' : 'talk'}">${i.tag}</span></div><div class="c-text">${esc(i.text)}</div></div></div>`).join('')}
+    ${con.items.map(i => `<div class="c-item"><div class="c-num">${i.n}</div><div><div class="c-head">${i.name} <span class="${i.tag === 'Сохраняем' ? 'keep' : 'talk'}">${i.tag}</span></div><div class="c-text">${esc(i.text)}</div><div class="c-ask"><b>Подумайте вдвоем</b><ul>${i.q.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div></div></div>`).join('')}
     <div class="c-sign">${esc(con.sign)}</div>
   </div>
   <button class="btn btn-primary" id="copy-btn" onclick="copyContract()">Скопировать договор</button>
