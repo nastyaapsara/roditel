@@ -164,7 +164,9 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 .cta-title { font-family: 'Lora', serif; font-weight: 600; font-size: 23px; line-height: 1.3; margin-bottom: 10px; }
 .cta-text { font-size: 16px; margin-bottom: 20px; }
 .foot { padding: 20px 0 60px; }
-.ask { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 18px; line-height: 1.4; padding: 12px 14px; background: var(--bg); border-radius: 14px; margin-top: 12px; quotes: '«' '»'; }
+.ask { padding: 12px 14px; background: var(--bg); border-radius: 14px; margin-top: 12px; }
+.ask b { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 4px; }
+.ask q { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 18px; line-height: 1.4; quotes: '«' '»'; }
 .contract { background: var(--surface); border-radius: 22px; padding: 20px 18px 16px; margin-bottom: 14px; box-shadow: var(--shadow); border: 2px solid var(--accent-soft); }
 .c-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
 .c-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
@@ -811,7 +813,7 @@ function showResult() {
   <div class="sec-title">Где вы уязвимы</div>
   ${risks.length ? risks.map(r => `<div class="card"><div class="card-head">${ico(r.th.id)}<div><div class="card-name">${r.th.name}</div><span class="chip" style="color:${r.status === 'views' ? 'var(--st-views)' : r.status === 'one' ? 'var(--st-one)' : 'var(--st-uneasy)'};background:${r.status === 'views' ? '#FBE5E2' : r.status === 'one' ? '#FAEEDB' : '#E5EDF7'}">${riskLabel(r)}</span></div></div>
       <div class="card-text" style="margin-top:0">${RISK[r.th.id][0]}</div>
-      <q class="ask">${RISK[r.th.id][1]}</q></div>`).join('')
+      <div class="ask"><b>Вопрос партнеру:</b><q>${RISK[r.th.id][1]}</q></div></div>`).join('')
     : `<div class="card"><div class="card-text" style="margin-top:0">У пар, где все хорошо, самое уязвимое место - уверенность, что так будет всегда. Мне помогает сверяться хотя бы раз в пару месяцев.</div></div>`}
 
   <div class="chart-box">
