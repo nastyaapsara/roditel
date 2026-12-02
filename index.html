@@ -5,35 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Тест для пары</title>
 <meta name="description" content="Насколько вы совпадаете как родители. Тест для двоих на одном телефоне.">
-<meta name="theme-color" content="#FBF5EF">
+<meta name="theme-color" content="#FFF4F5">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Насколько вы совпадаете как родители">
 <meta property="og:description" content="Тест для пары от Анастасии Стоколос. 6-7 минут, вдвоем на одном телефоне.">
-<meta property="og:image" content="https://nastyaapsara.github.io/roditel/og.png">
+<meta property="og:image" content="https://nastyaapsara.github.io/roditel/og.png?v=2">
 <meta property="og:url" content="https://nastyaapsara.github.io/roditel/">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
-  --bg: #FBF5EF;
+  --bg: #FFF4F5;
   --surface: #FFFFFF;
-  --surface2: #F6ECE3;
-  --line: #EFE1D6;
-  --text: #3B2F2B;
-  --muted: #86766E;
-  --faint: #B5A49B;
-  --accent: #E07A5F;
-  --accent-dark: #C9644A;
-  --accent-soft: #FBE4DA;
-  --p1: #E07A5F;
-  --p2: #4F8A80;
+  --surface2: #FCEAEE;
+  --line: #F4D9DE;
+  --text: #2E2329;
+  --muted: #8A737B;
+  --faint: #BDA7AE;
+  --accent: #E0647C;
+  --accent-dark: #C44D66;
+  --accent-soft: #FCE0E5;
+  --p1: #E0647C;
+  --p2: #8B78C4;
   --st-match: #5E9B7C;
   --st-views: #CF6359;
   --st-one: #C98A2E;
   --st-uneasy: #6A8DB8;
-  --shadow: 0 10px 30px rgba(140, 90, 60, 0.10);
-  --shadow-sm: 0 4px 14px rgba(140, 90, 60, 0.07);
+  --shadow: 0 10px 30px rgba(190, 80, 110, 0.10);
+  --shadow-sm: 0 4px 14px rgba(190, 80, 110, 0.07);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { background: var(--bg); }
@@ -73,14 +73,14 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 
 .btn { display: block; width: 100%; border: none; border-radius: 18px; padding: 18px 24px; font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s; }
 .btn:active { transform: scale(0.98); }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 24px rgba(224, 122, 95, 0.35); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 24px rgba(224, 100, 124, 0.35); }
 .btn-primary:active { background: var(--accent-dark); }
 .btn-ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--line); margin-top: 12px; }
 
 .choice { position: relative; display: block; width: 100%; text-align: left; background: var(--surface); color: var(--text); border: 2px solid transparent; border-radius: 18px; padding: 16px 18px 16px 54px; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color .15s, background .15s, transform .1s; }
 .choice::before { content: ''; position: absolute; left: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); transition: all .15s; }
 .choice:active { transform: scale(0.99); }
-.choice.selected { border-color: var(--accent); background: #FFF5F0; }
+.choice.selected { border-color: var(--accent); background: #FFF0F3; }
 .choice.selected::before { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 4px #fff; }
 .choice.big { padding-top: 18px; padding-bottom: 18px; font-size: 17px; }
 
@@ -93,11 +93,11 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 .err { color: var(--st-views); font-size: 14px; min-height: 20px; margin-bottom: 8px; }
 
 /* ВОПРОСЫ */
-.q-top { position: sticky; top: 0; background: rgba(251, 245, 239, 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 14px 0 12px; z-index: 5; }
+.q-top { position: sticky; top: 0; background: rgba(255, 244, 245, 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 14px 0 12px; z-index: 5; }
 .q-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .who { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 6px 14px 6px 8px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-sm); }
 .who i { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-style: normal; font-size: 12px; font-weight: 800; }
-.who.proxy { background: #EEF5F3; }
+.who.proxy { background: #F2EFFB; }
 .q-count { font-size: 14px; font-weight: 700; color: var(--muted); }
 .bar { display: flex; gap: 4px; }
 .bar span { flex: 1; height: 5px; border-radius: 3px; background: var(--line); transition: background .3s; }
@@ -125,7 +125,7 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 .score span { font-size: 14px; color: var(--muted); }
 .verdict { font-size: 16px; margin: 18px 0 8px; }
 .verdict p { margin-bottom: 12px; }
-.proxy-note { display: flex; gap: 12px; background: #EEF5F3; border-radius: 18px; padding: 14px 16px; font-size: 15px; margin: 16px 0 0; text-align: left; }
+.proxy-note { display: flex; gap: 12px; background: #F2EFFB; border-radius: 18px; padding: 14px 16px; font-size: 15px; margin: 16px 0 0; text-align: left; }
 .proxy-note svg { flex-shrink: 0; width: 22px; height: 22px; stroke: var(--p2); }
 
 .chart-box { background: var(--surface); border-radius: 24px; padding: 18px 8px 16px; margin: 22px 0; box-shadow: var(--shadow); }
@@ -155,12 +155,12 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 .talk-name em { font-style: normal; color: var(--st-match); font-weight: 700; }
 .talk q { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 18px; line-height: 1.4; padding: 12px 14px; background: var(--bg); border-radius: 14px; margin-bottom: 8px; quotes: '«' '»'; }
 
-.cta { position: relative; overflow: hidden; background: linear-gradient(150deg, #FCE3D8 0%, #F8D2C2 100%); border-radius: 24px; padding: 24px 20px; margin: 4px 0 12px; box-shadow: var(--shadow); }
+.cta { position: relative; overflow: hidden; background: linear-gradient(150deg, #FADCE2 0%, #F6C4CF 100%); border-radius: 24px; padding: 24px 20px; margin: 4px 0 12px; box-shadow: var(--shadow); }
 .cta::after { content: ''; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,0.35); }
 .cta > * { position: relative; z-index: 1; }
 .cta-label { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-dark); font-weight: 800; margin-bottom: 12px; }
 .cta-label svg { width: 16px; height: 16px; fill: var(--accent-dark); }
-.cta-lead { font-size: 15px; color: #7A5A4E; margin-bottom: 8px; font-weight: 600; }
+.cta-lead { font-size: 15px; color: #7E5560; margin-bottom: 8px; font-weight: 600; }
 .cta-title { font-family: 'Lora', serif; font-weight: 600; font-size: 23px; line-height: 1.3; margin-bottom: 10px; }
 .cta-text { font-size: 16px; margin-bottom: 20px; }
 .foot { padding: 20px 0 60px; }
@@ -185,6 +185,60 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 .c-ask li { padding: 3px 0 3px 14px; position: relative; }
 .c-ask li::before { content: ''; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .c-sign { text-align: center; font-family: 'Lora', serif; font-style: italic; color: var(--accent-dark); font-size: 18px; padding-top: 16px; }
+
+/* ===== РОЗОВАЯ ТЕМА (референс 02.12) ===== */
+html { background: #FDE9EC; }
+body { background: linear-gradient(180deg, #FFF4F5 0%, #FDE6EA 55%, #FDEADD 100%) fixed; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 500; }
+.screen { min-height: 100vh; }
+h1, h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.4px; }
+h1 { font-size: clamp(27px, 7.8vw, 36px); }
+h2 { font-size: clamp(22px, 6.4vw, 28px); }
+h1 em, h2 em { display: inline-block; font-family: 'Marck Script', cursive; font-style: normal; font-weight: 400; font-size: 1.34em; line-height: 1; letter-spacing: 0; color: var(--accent); }
+.lead { font-size: 15.5px; }
+#s-intro .center { justify-content: flex-start; padding-top: 0; }
+#s-intro .illu { width: calc(100% + 40px); max-width: none; margin: 0 -20px 6px; }
+.tag { background: #fff; border: 1px solid var(--line); font-weight: 700; font-size: 11px; }
+.meta span { border: 1px solid var(--line); font-weight: 600; font-size: 12.5px; }
+.note { border: 1px solid var(--line); font-size: 14px; }
+.sign { font-family: 'Marck Script', cursive; font-style: normal; font-size: 24px; }
+.btn { border-radius: 14px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; }
+.btn-primary { background: linear-gradient(180deg, #E97A8F 0%, #DD5C76 100%); box-shadow: 0 10px 22px rgba(221, 92, 118, 0.34); }
+.btn-ghost { background: #fff; color: var(--accent-dark); border: 1.5px solid #EFC3CC; }
+.choice { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 15px; border: 1.5px solid var(--line); border-radius: 16px; }
+.choice.big { font-size: 15.5px; font-weight: 600; }
+.choice.selected { border-color: var(--accent); }
+.field input { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; border: 1.5px solid var(--line); border-radius: 14px; }
+.field input:focus { border-color: var(--accent); }
+.back, .who, .q-count { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; }
+.who { border: 1px solid var(--line); }
+.q-text { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(19px, 5.4vw, 23px); line-height: 1.36; letter-spacing: -0.2px; }
+.ico { background: #fff; border: 1.5px solid var(--line); box-shadow: var(--shadow-sm); }
+.card, .talk, .howto, .contract, .chart-box, .score { border: 1.5px solid var(--line); }
+.card-name, .chart-title, .howto b, .c-head, .score b { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+.card-name { font-size: 17px; }
+.chart-title, .howto b { font-size: 16px; }
+.c-head { font-size: 15.5px; }
+.c-head span { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 10.5px; }
+.sec-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.3px; }
+.card-text, .c-text { font-size: 14.5px; }
+.howto, .c-ask, .verdict { font-size: 14.5px; }
+.chip { font-weight: 700; font-size: 11px; }
+.ask { background: #FFF0F3; border: 1px solid var(--line); }
+.ask q { font-family: 'Montserrat', sans-serif; font-style: normal; font-weight: 600; font-size: 15px; line-height: 1.5; }
+.c-ask { background: #FFF0F3; }
+.c-sign { font-family: 'Marck Script', cursive; font-style: normal; font-size: 24px; }
+.res-head { padding-top: 22px; }
+.res-names { font-weight: 600; }
+.banner { position: relative; overflow: hidden; background: linear-gradient(135deg, #E87389 0%, #D4546F 100%); border-radius: 30px 22px 30px 22px; padding: 18px 20px 24px; color: #fff; box-shadow: 0 14px 28px rgba(212, 84, 111, 0.34); }
+.banner small { display: block; font-family: 'Marck Script', cursive; font-size: 26px; line-height: 1.2; }
+.banner h2 { color: #fff; margin: 4px 0 0; }
+.banner::before, .banner::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.16); }
+.banner::before { width: 110px; height: 110px; left: -42px; bottom: -52px; }
+.banner::after { width: 90px; height: 90px; right: -28px; top: -34px; }
+.cta { border: 1.5px solid #F2BCC7; }
+.cta-label { font-weight: 700; font-size: 11px; }
+.cta-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 19px; }
+.cta-text { font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -192,7 +246,7 @@ h2 { font-size: clamp(25px, 7vw, 31px); margin-bottom: 12px; }
 <!-- 1. ВСТУПЛЕНИЕ -->
 <section id="s-intro" class="screen active">
   <div class="wrap center">
-    <div data-illu="family" class="illu-slot"></div>
+    <div data-illu="hero" class="illu-slot"></div>
     <div class="tag">Тест для пары</div>
     <h1>Насколько вы совпадаете <em>как родители</em></h1>
     <p class="lead">Шесть тем, из-за которых пары чаще всего отдаляются после рождения ребенка. Вы отвечаете по очереди на одном телефоне и не видите ответы друг друга. В конце - общая картина вашей пары: какие вы, в чем ваша сила, где вы уязвимы, и договор, который можно заключить вдвоем. Ответы друг друга вы не увидите.</p>
@@ -413,52 +467,66 @@ const ICONS = {
 const ico = (id, sm) => `<span class="ico${sm ? ' sm' : ''}"><svg viewBox="0 0 24 24">${ICONS[id]}</svg></span>`;
 
 // ===== ИЛЛЮСТРАЦИИ =====
-const HEART_BABY = `
-  <path d="M160 170c-32-22-52-44-50-70 2-20 18-30 32-28 10 1 16 8 18 14 2-6 8-13 18-14 14-2 30 8 32 28 2 26-18 48-50 70z" fill="url(#gHeart)" stroke="#fff" stroke-width="4"/>
-  <path d="M143 133c0-16 8-22 17-22s17 6 17 22c0 12-8 18-17 18s-17-6-17-18z" fill="#FFF6EE"/>
-  <path d="M147 129q13 8 26 0" stroke="#F1D6C4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <circle cx="160" cy="106" r="13" fill="#F7D3B6"/>
-  <path d="M156 94q4-7 9-2" stroke="#7A4B3A" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M153 107q2.5 2 5 0M162 107q2.5 2 5 0" stroke="#5A3A2E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <circle cx="154" cy="112" r="2.5" fill="#F09A86" opacity=".5"/><circle cx="166" cy="112" r="2.5" fill="#F09A86" opacity=".5"/>`;
-const GRAD = `<defs><linearGradient id="gHeart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A891"/><stop offset="1" stop-color="#E06A50"/></linearGradient></defs>`;
+// Стеклянные сердца: два взрослых и малыш между ними
+const HP = 'M50 91C20 71 2 52 2 29C2 13 14 2 28 2C38 2 46 8 50 17C54 8 62 2 72 2C86 2 98 13 98 29C98 52 80 71 50 91Z';
+const TINT = {
+  rose:  ['#FFF1F4', '#FBB4C2', '#E5667F'],
+  peach: ['#FFF7F3', '#FFCDBF', '#EE8C83'],
+  baby:  ['#FFD9DF', '#F2728A', '#CE3F5E']
+};
+const grads = () => Object.entries(TINT).map(([k, c]) =>
+  `<radialGradient id="gHeart-${k}" cx="0.38" cy="0.32" r="0.78"><stop offset="0" stop-color="${c[0]}" stop-opacity="0.92"/><stop offset="0.55" stop-color="${c[1]}" stop-opacity="0.9"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('') +
+  `<filter id="gHeart-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+   <filter id="gHeart-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+   <linearGradient id="gHeart-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9C6D0"/><stop offset="1" stop-color="#FDE3E6"/></linearGradient>`;
+
+function glass(x, y, s, tint, o = {}) {
+  const eyes = o.sleep
+    ? '<path d="M30 40q6 6 12 0M58 40q6 6 12 0"/>'
+    : '<path d="M30 43q6-8 12 0M58 43q6-8 12 0"/>';
+  return `<g transform="translate(${x} ${y}) rotate(${o.rot || 0} 50 46) scale(${s})">
+    <path d="${HP}" fill="url(#gHeart-${tint})"/>
+    <path d="${HP}" fill="none" stroke="#fff" stroke-width="2" stroke-opacity="0.85"/>
+    <path d="${HP}" transform="translate(6.5 6) scale(0.87)" fill="none" stroke="#fff" stroke-width="3.5" stroke-opacity="0.38" filter="url(#gHeart-blur)"/>
+    <ellipse cx="24" cy="20" rx="13" ry="8" transform="rotate(-38 24 20)" fill="#fff" opacity="0.9" filter="url(#gHeart-blur)"/>
+    <circle cx="13" cy="36" r="2.8" fill="#fff" opacity="0.85"/>
+    <path d="M70 10q16 3 19 19" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/>
+    <path d="M58 77q17-13 26-28" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45" filter="url(#gHeart-blur)"/>
+    <g stroke="#5B2A38" stroke-width="3" stroke-linecap="round" fill="none">${eyes}<path d="M42 52q8 8 16 0"/></g>
+    <ellipse cx="27" cy="52" rx="7.5" ry="4.5" fill="#EF5F7C" opacity="0.45"/><ellipse cx="73" cy="52" rx="7.5" ry="4.5" fill="#EF5F7C" opacity="0.45"/>
+    ${o.tuft ? '<path d="M50 17q-3-14 9-15q-8 4-3 11" fill="#B9405A"/>' : ''}
+  </g>`;
+}
+const cloud = (x, y, s, op) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${op}"><ellipse cx="30" cy="20" rx="30" ry="10"/><circle cx="22" cy="14" r="10"/><circle cx="39" cy="11" r="13"/></g>`;
+const mini = (x, y, s, op) => `<path transform="translate(${x} ${y}) scale(${s})" d="${HP}" fill="#F0899D" opacity="${op}"/>`;
+const arm = d => `<path d="${d}" stroke="#E98598" stroke-width="7" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>`;
+
+const FAMILY_ART = `
+  ${cloud(20, 48, 0.9, 0.75)}${cloud(300, 96, 0.8, 0.65)}${cloud(250, 22, 0.55, 0.6)}
+  ${mini(80, 24, 0.17, 0.75)}${mini(318, 44, 0.12, 0.6)}${mini(190, 36, 0.1, 0.5)}
+  <ellipse cx="195" cy="236" rx="140" ry="14" fill="#D9637C" opacity="0.28" filter="url(#gHeart-soft)"/>
+  ${glass(38, 82, 1.52, 'rose', { rot: -9 })}
+  ${glass(204, 82, 1.52, 'peach', { rot: 9 })}
+  ${arm('M126 193q16 24 42 12')}${arm('M264 193q-16 24-42 12')}
+  ${glass(154, 134, 0.84, 'baby', { sleep: true, tuft: true })}
+  <circle cx="165" cy="204" r="6.5" fill="#F6A5B4" stroke="#fff" stroke-width="1.5"/><circle cx="225" cy="204" r="6.5" fill="#F6A5B4" stroke="#fff" stroke-width="1.5"/>`;
+
+const CLOUD_EDGE = `<g fill="#FFF4F5"><ellipse cx="40" cy="292" rx="80" ry="36"/><circle cx="118" cy="292" r="34"/><ellipse cx="195" cy="304" rx="82" ry="34"/><circle cx="270" cy="294" r="36"/><ellipse cx="356" cy="288" rx="78" ry="38"/><rect x="0" y="296" width="390" height="24"/></g>`;
+
+const GRAD = `<defs>${grads()}</defs>`;
 const ILLU = {
-  family: `<svg viewBox="0 0 320 230" aria-hidden="true">${GRAD}
-    <ellipse cx="160" cy="140" rx="152" ry="90" fill="#F8E2D5"/>
-    <circle cx="38" cy="62" r="6" fill="#F3C9B8"/><circle cx="292" cy="78" r="4" fill="#CFE2DC"/>
-    <path d="M276 40c-2.2-3-7-1.6-7 2 0 3.4 7 7 7 7s7-3.6 7-7c0-3.6-4.8-5-7-2z" fill="#F2A48F"/>
-    <path d="M52 28c-1.6-2.2-5-1.2-5 1.5 0 2.5 5 5 5 5s5-2.5 5-5c0-2.7-3.4-3.7-5-1.5z" fill="#9CC3B8"/>
-    <path d="M44 156c-8-30-6-74 26-84 26-8 44 10 40 34h-6c-3-12-14-20-28-18-12 6-20 18-20 32 0 14 4 26 10 36z" fill="#7A4B3A"/>
-    <path d="M14 230c0-44 26-70 64-70s62 26 62 70z" fill="#E07A5F"/>
-    <rect x="68" y="134" width="18" height="30" rx="9" fill="#F2C4A4"/>
-    <circle cx="78" cy="112" r="28" fill="#F5CDAE"/>
-    <path d="M50 108c-2-24 14-38 32-38 18 0 30 14 28 30-14-2-28-8-38-18-4 12-12 22-22 26z" fill="#7A4B3A"/>
-    <path d="M84 115q3 3 6 0M97 115q3 3 6 0" stroke="#5A3A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <circle cx="90" cy="125" r="5" fill="#F09A86" opacity=".45"/>
-    <path d="M91 129q4 3 8 0" stroke="#5A3A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M180 230c0-44 24-70 62-70s64 26 64 70z" fill="#4F8A80"/>
-    <rect x="234" y="132" width="18" height="32" rx="9" fill="#E9B993"/>
-    <circle cx="243" cy="108" r="29" fill="#EDBE98"/>
-    <path d="M214 104c-2-24 12-36 30-36 20 0 32 14 29 34-6-8-16-14-30-14-12 0-22 6-29 16z" fill="#4A3428"/>
-    <path d="M222 112q3 3 6 0M235 112q3 3 6 0" stroke="#4A3428" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <circle cx="230" cy="122" r="5" fill="#E48C78" opacity=".4"/>
-    <path d="M224 126q4 3 8 0" stroke="#4A3428" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M116 204c6-22 10-34 20-50" stroke="#E07A5F" stroke-width="16" fill="none" stroke-linecap="round"/>
-    <path d="M204 204c-6-22-10-34-20-50" stroke="#4F8A80" stroke-width="16" fill="none" stroke-linecap="round"/>
-    ${HEART_BABY}
-    <circle cx="136" cy="152" r="8.5" fill="#F5CDAE"/><circle cx="184" cy="152" r="8.5" fill="#EDBE98"/>
-  </svg>`,
-  heart: `<svg viewBox="96 56 128 128" aria-hidden="true">${GRAD}
-    <circle cx="160" cy="120" r="62" fill="#F8E2D5"/>${HEART_BABY}</svg>`,
-  phone: `<svg viewBox="0 0 200 140" aria-hidden="true">
-    <ellipse cx="100" cy="82" rx="96" ry="54" fill="#F8E2D5"/>
-    <path d="M40 98C58 34 142 34 160 98" stroke="#E07A5F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
-    <path d="M151 90l9 9 5-12" stroke="#E07A5F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="36" cy="106" r="14" fill="#E07A5F"/><circle cx="164" cy="106" r="14" fill="#4F8A80"/>
-    <rect x="78" y="38" width="44" height="80" rx="10" fill="#fff" stroke="#3B2F2B" stroke-width="3"/>
-    <path d="M100 92c-9-6-14-11-14-17a6.5 6.5 0 0 1 14-3 6.5 6.5 0 0 1 14 3c0 6-5 11-14 17z" fill="#E07A5F"/>
-    <path d="M95 110h10" stroke="#3B2F2B" stroke-width="3" stroke-linecap="round"/>
-  </svg>`
+  hero: `<svg viewBox="0 0 390 300" aria-hidden="true">${GRAD}<rect width="390" height="300" fill="url(#gHeart-sky)"/>${FAMILY_ART}
+    <g opacity="0.55">${cloud(-20, 236, 1.7, 1)}${cloud(280, 232, 1.9, 1)}</g>${CLOUD_EDGE}</svg>`,
+  family: `<svg viewBox="20 10 350 240" aria-hidden="true">${GRAD}<ellipse cx="195" cy="140" rx="165" ry="105" fill="#FBD3DA" opacity="0.7"/>${FAMILY_ART}</svg>`,
+  heart: `<svg viewBox="0 0 160 150" aria-hidden="true">${GRAD}<circle cx="80" cy="74" r="68" fill="#FBD3DA" opacity="0.7"/>${cloud(2, 96, 0.85, 0.95)}${cloud(104, 28, 0.7, 0.9)}${mini(18, 30, 0.14, 0.7)}
+    <ellipse cx="80" cy="136" rx="42" ry="6" fill="#D9637C" opacity="0.3" filter="url(#gHeart-soft)"/>${glass(30, 28, 1, 'rose', { tuft: true })}</svg>`,
+  phone: `<svg viewBox="0 0 200 140" aria-hidden="true">${GRAD}
+    <ellipse cx="100" cy="82" rx="96" ry="54" fill="#FBD3DA" opacity="0.7"/>
+    <path d="M40 78C60 18 140 18 160 78" stroke="#E0647C" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+    <path d="M151 70l9 9 5-12" stroke="#E0647C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="76" y="34" width="48" height="86" rx="12" fill="#fff" stroke="#E0647C" stroke-width="3"/>
+    <path d="M94 110h12" stroke="#E0647C" stroke-width="3" stroke-linecap="round"/>
+    ${glass(83, 58, 0.34, 'baby')}${glass(14, 78, 0.48, 'rose', { rot: -8 })}${glass(138, 78, 0.48, 'peach', { rot: 8 })}</svg>`
 };
 let illuId = 0;
 const illu = (name, cls) => { const id = 'gHeart' + (++illuId); return ILLU[name].replace(/gHeart/g, id).replace('<svg ', `<svg class="illu ${cls || ''}" `); };
@@ -467,10 +535,10 @@ function heartScore(m) {
   const p = 'M35 60C14 46 2 33 3 19C4 9 12 3 20 4C26 4.5 31 8 35 14C39 8 44 4.5 50 4C58 3 66 9 67 19C68 33 56 46 35 60Z';
   const top = 60 - 57 * m / 6;
   return `<svg viewBox="0 0 70 64" aria-hidden="true"><defs><clipPath id="scoreClip"><path d="${p}"/></clipPath></defs>
-    <path d="${p}" fill="#FBE4DA"/>
+    <path d="${p}" fill="#FCE0E5"/>
     <rect x="0" y="${top.toFixed(1)}" width="70" height="64" fill="url(#scoreGrad)" clip-path="url(#scoreClip)"/>
-    <defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A891"/><stop offset="1" stop-color="#E06A50"/></linearGradient></defs>
-    <path d="${p}" fill="none" stroke="#E07A5F" stroke-width="2"/></svg>`;
+    <defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F29AAB"/><stop offset="1" stop-color="#D4546F"/></linearGradient></defs>
+    <path d="${p}" fill="none" stroke="#E0647C" stroke-width="2"/></svg>`;
 }
 
 const VERDICTS = [
@@ -650,11 +718,11 @@ function radarSVG(res) {
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Диаграмма: как каждому из вас в шести темах">`;
   for (let lvl = 1; lvl <= 4; lvl++) {
     const p = [...Array(n).keys()].map(i => pt(i, R * lvl / 4).map(x => x.toFixed(1)).join(',')).join(' ');
-    s += `<polygon points="${p}" fill="none" stroke="rgba(120,80,60,${lvl === 4 ? 0.22 : 0.10})" stroke-width="1" ${lvl === 4 ? 'fill="#FBF5EF"' : ''}/>`;
+    s += `<polygon points="${p}" fill="none" stroke="rgba(150,70,95,${lvl === 4 ? 0.22 : 0.10})" stroke-width="1" ${lvl === 4 ? 'fill="#FFF4F5"' : ''}/>`;
   }
   for (let i = 0; i < n; i++) {
     const [x, y] = pt(i, R);
-    s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(120,80,60,0.10)"/>`;
+    s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(150,70,95,0.10)"/>`;
   }
   [['calm', 'var(--p1)'], ['near', 'var(--p2)']].forEach(([key, col]) => {
     const pts = res.map((r, i) => pt(i, R * r[key] / 4));
@@ -671,7 +739,7 @@ function radarSVG(res) {
     if (i === 0) y0 = y - 4 - (lines.length - 1) * 14;
     else if (i === 3) y0 = y + 12;
     else y0 = y + 4 - (lines.length - 1) * 7;
-    s += `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anchor}" fill="#5E4E47" font-size="13" font-weight="700" font-family="Nunito, sans-serif">` +
+    s += `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anchor}" fill="#5C4650" font-size="12" font-weight="600" font-family="Montserrat, sans-serif">` +
       lines.map((l, k) => `<tspan x="${x.toFixed(1)}" dy="${k === 0 ? 0 : 14}">${l}</tspan>`).join('') + `</text>`;
   });
   return s + '</svg>';
@@ -799,8 +867,7 @@ function showResult() {
   const h = `<div class="res-head">
     ${illu('family', 'small')}
     <div class="res-names">${n1} и ${n2}</div>
-    <div class="tag" style="align-self:center">Тип вашей пары</div>
-    <h2>${pt.name}</h2>
+    <div class="banner"><small>Тип вашей пары</small><h2>${pt.name}</h2></div>
     ${mode === 'alone' ? `<div class="proxy-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div>Ответы за партнера здесь - твоя догадка. Покажи этот экран партнеру и сверьтесь: где догадки совпали, а где нет. А еще лучше - пройдите вдвоем.</div></div>` : ''}
   </div>
   <div class="verdict">${pt.text.map(p => `<p>${p}</p>`).join('')}</div>
